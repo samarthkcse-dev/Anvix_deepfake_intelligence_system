@@ -1,0 +1,6 @@
+backend/
+supabase/
+stitch_anvix_forensics_platform_ui/
+stitch_anvix_forensics_platform_ui.zip
+.env.local
+backend/.env
