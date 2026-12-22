@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANVIX — Sign Up</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E3A8A',
+        'on-primary-container': '#DBEAFE',
+        'accent': '#06B6D4',
+        'on-accent': '#0B1120',
+        'accent-container': '#083344',
+        'on-accent-container': '#CFFAFE',
+        'surface': '#0B1120',
+        'on-surface': '#F8FAFC',
+        'on-surface-muted': '#94A3B8',
+        'surface-sidebar': '#111827',
+        'on-surface-sidebar': '#F8FAFC',
+        'surface-card': '#172033',
+        'on-surface-card': '#F8FAFC',
+        'surface-elevated': '#1E293B',
+        'on-surface-elevated': '#F8FAFC',
+        'border': '#263449',
+        'border-subtle': '#1E293B',
+        'success': '#10B981',
+        'on-success': '#052E16',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FDE68A',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'error-container': '#450A0A',
+        'on-error-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .aurora-bg {
+      background-color: #0B1120;
+      background-image:
+        radial-gradient(ellipse 65% 55% at 15% 15%, rgba(37, 99, 235, 0.28), transparent 70%),
+        radial-gradient(ellipse 60% 55% at 85% 80%, rgba(6, 182, 212, 0.20), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 50% 50%, rgba(37, 99, 235, 0.12), transparent 65%);
+    }
+    .dot-grid-overlay {
+      background-image: radial-gradient(rgba(248, 250, 252, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .btn-gradient-primary {
+      background: linear-gradient(135deg, #2563EB 0%, #0E7490 100%);
+    }
+    .btn-gradient-primary:hover {
+      background: linear-gradient(135deg, #1D4ED8 0%, #0891B2 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] aurora-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="min-h-[1024px] dot-grid-overlay grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Left Half: Brand & Key Points -->
+      <section class="hidden lg:flex flex-col justify-between p-12 border-r border-border/60">
+        <a href="../landing/LandingDesktop.html" class="inline-flex items-center gap-3 w-fit">
+          <div class="w-9 h-9 rounded bg-gradient-to-br from-primary to-accent flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L4.5 20H8.2L12 11.2L15.8 20H19.5L12 3Z" fill="#FFFFFF"></path>
+              <path d="M3 13.5H21" stroke="#06B6D4" stroke-width="1.75" stroke-linecap="round"></path>
+              <circle cx="12" cy="13.5" r="1.75" fill="#0B1120" stroke="#FFFFFF" stroke-width="1.25"></circle>
+            </svg>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-wide">ANVIX</span>
+        </a>
+
+        <div class="flex flex-col gap-6 max-w-md">
+          <div class="flex flex-col gap-3">
+            <h1 data-design-text-token="display-md" class="font-display text-display-md text-on-surface text-balance">
+              Know what&#39;s real. Spot what&#39;s fake.
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              Check any photo, video or audio in seconds.
+            </p>
+          </div>
+
+          <ul class="flex flex-col gap-3.5">
+            <li class="flex items-center gap-3">
+              <div class="w-6 h-6 rounded-full bg-success-container border border-success/50 flex items-center justify-center text-on-success-container shrink-0">
+                <i data-lucide="check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </div>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Clear answers in plain language</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <div class="w-6 h-6 rounded-full bg-success-container border border-success/50 flex items-center justify-center text-on-success-container shrink-0">
+                <i data-lucide="check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </div>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Your cases stay private to you</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <div class="w-6 h-6 rounded-full bg-success-container border border-success/50 flex items-center justify-center text-on-success-container shrink-0">
+                <i data-lucide="check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </div>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Download a report for every case</span>
+            </li>
+          </ul>
+        </div>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+          No technical knowledge needed.
+        </p>
+      </section>
+
+      <!-- Right Half: Centered Glass Form Card -->
+      <main class="flex items-center justify-center p-6 lg:p-12">
+        <div class="w-full max-w-md flex flex-col gap-6">
+          <!-- Mobile Logo (hidden on desktop) -->
+          <a href="../landing/LandingDesktop.html" class="lg:hidden inline-flex items-center gap-3 self-center">
+            <div class="w-9 h-9 rounded bg-gradient-to-br from-primary to-accent flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L4.5 20H8.2L12 11.2L15.8 20H19.5L12 3Z" fill="#FFFFFF"></path>
+                <path d="M3 13.5H21" stroke="#06B6D4" stroke-width="1.75" stroke-linecap="round"></path>
+                <circle cx="12" cy="13.5" r="1.75" fill="#0B1120" stroke="#FFFFFF" stroke-width="1.25"></circle>
+              </svg>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-wide">ANVIX</span>
+          </a>
+
+          <article class="bg-surface-card/75 backdrop-blur-md border border-border rounded-lg p-7 flex flex-col gap-6">
+            <header class="flex flex-col gap-1">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Create your account</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Start checking photos, videos and audio in seconds.</p>
+            </header>
+
+            <form action="../dashboard/Dashboard.html" class="flex flex-col gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="signup-name" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Full name</label>
+                <input id="signup-name" type="text" required placeholder="Elena Vance" class="rounded-md bg-surface/80 border border-border px-3.5 py-2.5 font-body text-body-sm text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-0">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="signup-email" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Email</label>
+                <input id="signup-email" type="email" required placeholder="you@example.com" class="rounded-md bg-surface/80 border border-border px-3.5 py-2.5 font-body text-body-sm text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-0">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="signup-password" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Password</label>
+                <div class="relative flex items-center">
+                  <input id="signup-password" type="password" required placeholder="Create a password" class="w-full rounded-md bg-surface/80 border border-border pl-3.5 pr-10 py-2.5 font-body text-body-sm text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-0">
+                  <button type="button" onclick="togglePassword(&#39;signup-password&#39;, this)" aria-label="Show password" class="absolute right-3 text-on-surface-muted hover:text-on-surface">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-gradient-primary w-full py-2.5 px-4 rounded-md text-on-primary font-label text-label-lg transition-colors duration-state-change mt-1">
+                <span data-design-text-token="label-lg">Create account</span>
+              </button>
+
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center text-pretty">
+                By creating an account, you agree to our Terms and Privacy Policy.
+              </p>
+            </form>
+
+            <footer class="pt-4 border-t border-border text-center">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                Already have an account?
+                <a href="LoginDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg text-accent hover:underline ml-1">Log in</a>
+              </p>
+            </footer>
+          </article>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+      btn.innerHTML = isPassword
+        ? '<i data-lucide="eye-off" class="w-4 h-4"></i>'
+        : '<i data-lucide="eye" class="w-4 h-4"></i>';
+      if (window.lucide) lucide.createIcons();
+    }
+  </script>
+
+
+</body></html>

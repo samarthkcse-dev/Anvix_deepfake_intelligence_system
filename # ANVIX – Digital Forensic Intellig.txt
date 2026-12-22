@@ -1,0 +1,147 @@
+# ANVIX – Digital Forensic Intelligence
+## Master Project Context for AI Assistants
+
+### 1. Project Identity
+
+**Name:** ANVIX  
+**Tagline:** Uncover What Isn't Visible.  
+**Category:** AI-Powered Digital Forensics and Deepfake Detection  
+**Platform:** Web Application  
+**Primary Purpose:** Detect potential manipulation, deepfake content and AI-generated traces in digital media.
+
+ANVIX is an AI-powered digital media verification platform that helps users determine whether an image, video or audio file may be authentic, suspicious or manipulated.
+
+The platform combines AI-based detection, media analysis, file integrity fingerprinting and understandable forensic reporting in a single workspace.
+
+Its primary goal is to make digital media verification accessible without requiring users to have advanced forensic knowledge.
+
+### 2. Problem Being Solved
+
+AI-generated media and deepfake technology make it increasingly difficult to distinguish authentic content from manipulated content.
+
+This creates risks involving:
+- Deepfake videos and face swapping.
+- AI-generated images.
+- Manipulated photographs.
+- Synthetic or manipulated audio.
+- Voice impersonation and audio scams.
+- Media editing and evidence tampering.
+- Digital misinformation and identity fraud.
+
+ANVIX aims to provide an accessible system that analyzes media and explains potential manipulation indicators.
+
+### 3. Proposed Solution
+
+ANVIX allows users to upload a photo, video or audio file and run multiple forensic checks.
+
+The platform examines different signals, presents a verdict, explains the findings and generates a downloadable report.
+
+**Core workflow:**
+
+Upload File → Generate SHA-256 Fingerprint → Run Forensic Checks → Analyze Findings → Display Verdict → Generate Report.
+
+### 4. Supported Media Types
+
+**Images**
+- PNG
+- JPG / JPEG
+- WEBP
+
+**Videos**
+- MP4
+- MOV
+
+**Audio**
+- WAV
+
+**Maximum file size shown in the UI:** 2 GB per check.
+
+Actual supported formats and file-size limits must be enforced by the backend.
+
+### 5. Core Analysis Engines
+
+ANVIX uses three primary forensic check categories.
+
+#### A. Face & Lip Movement Analysis
+
+Purpose: Identify unusual facial and audio-visual synchronization patterns.
+
+Potential checks:
+- Facial expression inconsistencies.
+- Unnatural blinking patterns.
+- Mouth movement irregularities.
+- Lip-sync mismatch with speech.
+- Facial lighting inconsistencies.
+- Frame-level facial artifacts.
+
+For audio-only files, use an appropriate audio analysis pipeline instead of claiming facial analysis.
+
+#### B. AI-Generated Image Traces
+
+Purpose: Identify potential traces of AI-generated or synthetically manipulated media.
+
+Potential checks:
+- Unusual pixel patterns.
+- Texture inconsistencies.
+- Frequency-domain artifacts.
+- Synthetic image characteristics.
+- Visual blending inconsistencies.
+
+The analysis should only report indicators supported by the actual model and processing pipeline.
+
+#### C. File History & Edits
+
+Purpose: Examine available file information and possible editing history.
+
+Potential checks:
+- EXIF and media metadata.
+- Camera and device information.
+- File format and encoding details.
+- Available creation and modification timestamps.
+- Metadata removal or inconsistencies.
+- Evidence of re-encoding or editing where technically detectable.
+
+Important: Metadata alone cannot reliably establish whether a file is authentic or manipulated.
+
+### 6. Verdict Classification
+
+ANVIX uses three primary result categories.
+
+**1. Authentic**
+No significant indicators of AI generation or manipulation were detected by the implemented checks.
+
+**2. Suspicious**
+Mixed findings, uncertain indicators or missing information require further verification.
+
+**3. Manipulated**
+Strong indicators of possible manipulation or synthetic media were detected.
+
+Each result includes:
+- Verdict label.
+- Confidence score.
+- Explanation in simple language.
+- Detected indicators.
+- Technical details.
+- Recommended next steps.
+
+A confidence score must be presented as a model score unless the model has been properly calibrated as a probability.
+
+AI results are probabilistic and are not conclusive proof of authenticity or manipulation.
+
+### 7. Evidence Integrity
+
+Every uploaded file should receive a SHA-256 cryptographic fingerprint.
+
+Purpose:
+- Identify the exact uploaded file.
+- Support file integrity verification.
+- Associate analysis records with the original evidence.
+- Detect changes by comparing hashes.
+
+The original uploaded file should remain unchanged during analysis.
+
+Analysis should operate on controlled copies or read-only processing workflows wherever possible.
+
+A SHA-256 hash proves file identity relative to the calculated hash; it does not independently prove the origin or authenticity of the media.
+
+### 

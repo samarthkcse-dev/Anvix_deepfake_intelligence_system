@@ -1,0 +1,8 @@
+torch>=2.2.0
+transformers>=4.45.0
+accelerate>=0.34.0
+deepguard>=2.0.1
+pillow>=10.4.0
+numpy>=1.26.0
+gradio>=5.0.0
+spaces

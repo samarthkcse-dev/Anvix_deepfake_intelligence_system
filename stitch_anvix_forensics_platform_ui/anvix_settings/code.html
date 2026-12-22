@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANVIX — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E3A8A',
+        'on-primary-container': '#DBEAFE',
+        'accent': '#06B6D4',
+        'on-accent': '#0B1120',
+        'accent-container': '#083344',
+        'on-accent-container': '#CFFAFE',
+        'surface': '#0B1120',
+        'on-surface': '#F8FAFC',
+        'on-surface-muted': '#94A3B8',
+        'surface-sidebar': '#111827',
+        'on-surface-sidebar': '#F8FAFC',
+        'surface-card': '#172033',
+        'on-surface-card': '#F8FAFC',
+        'surface-elevated': '#1E293B',
+        'on-surface-elevated': '#F8FAFC',
+        'border': '#263449',
+        'border-subtle': '#1E293B',
+        'success': '#10B981',
+        'on-success': '#052E16',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FDE68A',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'error-container': '#450A0A',
+        'on-error-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 z-30 bg-surface/80 hidden lg:hidden"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-surface-sidebar border-r border-border flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-border">
+          <div class="w-9 h-9 rounded bg-gradient-to-br from-primary to-accent flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L4.5 20H8.2L12 11.2L15.8 20H19.5L12 3Z" fill="#FFFFFF"></path>
+              <path d="M3 13.5H21" stroke="#06B6D4" stroke-width="1.75" stroke-linecap="round"></path>
+              <circle cx="12" cy="13.5" r="1.75" fill="#0B1120" stroke="#FFFFFF" stroke-width="1.25"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-wide">ANVIX</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Forensic Intelligence</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="p-3 flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../new-investigation/NewInvestigation.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="scan" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">New Check</span>
+          </a>
+          <a href="../investigation-history/InvestigationHistory.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="folder" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">My Cases</span>
+          </a>
+          <a href="../settings/Settings.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container/60 border border-primary/40 text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+          <div class="my-2 border-t border-border"></div>
+          <a href="../how-it-works/HowItWorks.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="help-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">How it works</span>
+          </a>
+          <a href="../about/About.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="info" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">About</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-border">
+        <div class="p-3 rounded bg-surface-card border border-border flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">System:</span>
+          <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-success">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="label-sm">Online</span>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 h-16 bg-surface-sidebar border-b border-border px-4 lg:px-gutter-lg flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleSidebar()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-card border border-border text-on-surface">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Settings</h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 w-72 rounded bg-surface border border-border focus-within:border-primary transition-colors duration-state-change">
+            <i data-lucide="search" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+            <input type="search" placeholder="Search my cases..." aria-label="Search my cases" class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-on-surface placeholder-on-surface-muted focus:ring-0">
+          </div>
+
+          <button type="button" aria-label="View notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface-card border border-border text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-accent"></span>
+          </button>
+
+          <div class="flex items-center gap-2.5 pl-2 border-l border-border">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAsgf7drHC879naHXg0j93LUg3mGaEfWOcJacICPv4t0t8fh2VAn9RYJI5nGS5ljJTQqu9rpAdzGV2F5R3H2G10UfvHdJ4ez_OHR9Qpf_zZ0Q9iDxkZggLidH6P4DF1hbxegKSNpYRs2egFFxIJFw_OXPbU1aLCsc1ahzXYwubJyl1cKIj2wQ3tJHRljlljdoW2rFo7RD2fijwjtLWZ_7fftWJ1e7KITPHq-U5Wgtlf_5UVwmQv8g362cKvoyU" alt="Elena Vance" class="w-8 h-8 rounded-full object-cover border border-border">
+            <span data-design-text-token="label-lg" class="hidden sm:inline font-label text-label-lg text-on-surface">Elena Vance</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 lg:p-gutter-lg flex flex-col gap-6 max-w-5xl w-full mx-auto">
+        <!-- Settings Category Tabs -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Settings sections" class="flex items-center gap-6 border-b border-border overflow-x-auto">
+            <button role="tab" id="stab-profile" onclick="switchSettingsTab(&#39;profile&#39;)" aria-selected="true" class="pb-3 border-b-2 border-accent text-on-surface font-label text-label-lg whitespace-nowrap">Profile</button>
+            <button role="tab" id="stab-security" onclick="switchSettingsTab(&#39;security&#39;)" aria-selected="false" class="pb-3 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap">Security</button>
+            <button role="tab" id="stab-notifications" onclick="switchSettingsTab(&#39;notifications&#39;)" aria-selected="false" class="pb-3 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap">Notifications</button>
+            <button role="tab" id="stab-preferences" onclick="switchSettingsTab(&#39;preferences&#39;)" aria-selected="false" class="pb-3 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap">Preferences</button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Profile -->
+        <section id="spanel-profile" class="flex flex-col gap-6">
+          <article class="bg-surface-card border border-border rounded-md p-5 flex flex-col gap-5">
+            <header class="flex flex-col gap-1">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Your profile</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">This is how you appear in ANVIX.</p>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="profile-name" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Full name</label>
+                <input id="profile-name" type="text" value="Elena Vance" class="rounded bg-surface border border-border px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="profile-email" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Email</label>
+                <input id="profile-email" type="email" value="elena.vance@example.com" class="rounded bg-surface border border-border px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+              </div>
+
+              <div class="flex flex-col gap-1.5 sm:col-span-2 max-w-md">
+                <label for="profile-role" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Your role</label>
+                <input id="profile-role" type="text" value="Lead Investigator" readonly disabled class="rounded bg-surface-sidebar border border-border px-3 py-2 font-body text-body-sm text-on-surface-muted cursor-not-allowed">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Your role is set by your administrator.</p>
+              </div>
+            </div>
+
+            <footer class="pt-2 flex items-center justify-end gap-3">
+              <span id="saved-profile" data-design-text-token="label-lg" class="hidden font-label text-label-lg text-success">Saved ✓</span>
+              <button type="button" onclick="showSaved(&#39;saved-profile&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">Save changes</button>
+            </footer>
+          </article>
+
+          <!-- Your Data Card -->
+          <article class="bg-surface-card border border-border rounded-md p-5 flex flex-col gap-4">
+            <header class="flex flex-col gap-1">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Your data</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Download a copy of your cases, or delete your account.</p>
+            </header>
+
+            <div class="p-4 rounded bg-surface border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Download my data</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Get a copy of your cases and results.</span>
+              </div>
+              <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface-card border border-border text-on-surface font-label text-label-lg hover:bg-surface-elevated transition-colors duration-state-change shrink-0">
+                <i data-lucide="download" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Download</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Delete My Account -->
+          <article class="bg-surface-card border border-error/50 rounded-md p-5 flex flex-col gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-error-container">Delete my account</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">This permanently deletes your account and all your cases. It cannot be undone.</p>
+              </div>
+              <button id="delete-account-trigger" type="button" onclick="toggleDeleteConfirm(true)" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="px-4 py-2 rounded bg-error-container border border-error text-on-error-container font-label text-label-lg hover:bg-error hover:text-on-error transition-colors duration-state-change shrink-0">Delete account</button>
+            </div>
+
+            <div id="delete-confirm-box" class="hidden p-4 rounded bg-error-container/40 border border-error flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-error-container">Are you sure? This will permanently delete your account and all of your cases.</p>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="toggleDeleteConfirm(false)" class="px-3 py-1.5 rounded bg-surface-card border border-border text-on-surface font-label text-label-sm hover:bg-surface-elevated">Cancel</button>
+                <button type="button" onclick="confirmDeleteAccount()" class="px-3 py-1.5 rounded bg-error text-on-primary font-label text-label-sm hover:opacity-90">Yes, delete my account</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Tab 2: Security -->
+        <section id="spanel-security" class="hidden flex flex-col gap-6">
+          <article class="bg-surface-card border border-border rounded-md p-5 flex flex-col gap-5">
+            <header class="flex flex-col gap-1">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Password &amp; sign-in</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Keep your personal ANVIX account secure.</p>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5 sm:col-span-2 max-w-md">
+                <label for="current-password" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Current password</label>
+                <input id="current-password" type="password" placeholder="Enter current password" class="rounded bg-surface border border-border px-3 py-2 font-body text-body-sm text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="new-password" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">New password</label>
+                <input id="new-password" type="password" placeholder="At least 12 characters" class="rounded bg-surface border border-border px-3 py-2 font-body text-body-sm text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="confirm-password" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Confirm new password</label>
+                <input id="confirm-password" type="password" placeholder="Re-enter new password" class="rounded bg-surface border border-border px-3 py-2 font-body text-body-sm text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-0">
+              </div>
+            </div>
+
+            <label class="flex items-center justify-between gap-4 p-3 rounded bg-surface border border-border cursor-pointer">
+              <div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface block">Two-step verification</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Ask for a one-time code from your authenticator app when you sign in.</span>
+              </div>
+              <input type="checkbox" checked class="rounded-sm bg-surface-card border-border text-primary focus:ring-primary shrink-0">
+            </label>
+
+            <footer class="pt-2 flex items-center justify-end gap-3">
+              <span id="saved-security" data-design-text-token="label-lg" class="hidden font-label text-label-lg text-success">Saved ✓</span>
+              <button type="button" onclick="showSaved(&#39;saved-security&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">Save changes</button>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Tab 3: Notifications -->
+        <section id="spanel-notifications" class="hidden flex flex-col gap-6">
+          <article class="bg-surface-card border border-border rounded-md p-5 flex flex-col gap-5">
+            <header class="flex flex-col gap-1">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Notifications</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Choose when ANVIX should tell you about your cases.</p>
+            </header>
+
+            <div class="flex flex-col gap-3">
+              <label class="flex items-center justify-between gap-4 p-3 rounded bg-surface border border-border cursor-pointer">
+                <div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface block">Email me when a check finishes</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Get an email as soon as your result is ready.</span>
+                </div>
+                <input type="checkbox" checked class="rounded-sm bg-surface-card border-border text-primary focus:ring-primary shrink-0">
+              </label>
+
+              <label class="flex items-center justify-between gap-4 p-3 rounded bg-surface border border-border cursor-pointer">
+                <div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface block">Email me right away about urgent or fake results</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Be alerted quickly when a file looks manipulated.</span>
+                </div>
+                <input type="checkbox" checked class="rounded-sm bg-surface-card border-border text-primary focus:ring-primary shrink-0">
+              </label>
+
+              <label class="flex items-center justify-between gap-4 p-3 rounded bg-surface border border-border cursor-pointer">
+                <div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface block">Weekly summary</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">A short email each week with your recent cases.</span>
+                </div>
+                <input type="checkbox" class="rounded-sm bg-surface-card border-border text-primary focus:ring-primary shrink-0">
+              </label>
+
+              <label class="flex items-center justify-between gap-4 p-3 rounded bg-surface border border-border cursor-pointer">
+                <div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface block">Show alerts in the app</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">See a dot on the bell icon when something new happens.</span>
+                </div>
+                <input type="checkbox" checked class="rounded-sm bg-surface-card border-border text-primary focus:ring-primary shrink-0">
+              </label>
+            </div>
+
+            <footer class="pt-2 flex items-center justify-end gap-3">
+              <span id="saved-notifications" data-design-text-token="label-lg" class="hidden font-label text-label-lg text-success">Saved ✓</span>
+              <button type="button" onclick="showSaved(&#39;saved-notifications&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">Save changes</button>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Tab 4: Preferences -->
+        <section id="spanel-preferences" class="hidden flex flex-col gap-6">
+          <article class="bg-surface-card border border-border rounded-md p-5 flex flex-col gap-5">
+            <header class="flex flex-col gap-1">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">New check defaults</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">These are pre-selected every time you start a New Check. You can still change them each time.</p>
+            </header>
+
+            <div class="flex flex-col gap-3">
+              <label class="flex items-center justify-between gap-4 p-3 rounded bg-surface border border-border cursor-pointer">
+                <div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface block">Face &amp; lip movement</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Checks if the face, expressions and mouth movements look natural.</span>
+                </div>
+                <input type="checkbox" checked class="rounded-sm bg-surface-card border-border text-primary focus:ring-primary shrink-0">
+              </label>
+
+              <label class="flex items-center justify-between gap-4 p-3 rounded bg-surface border border-border cursor-pointer">
+                <div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface block">AI-generated image traces</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Looks for hidden patterns that AI image tools leave behind.</span>
+                </div>
+                <input type="checkbox" checked class="rounded-sm bg-surface-card border-border text-primary focus:ring-primary shrink-0">
+              </label>
+
+              <label class="flex items-center justify-between gap-4 p-3 rounded bg-surface border border-border cursor-pointer">
+                <div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface block">File history &amp; edits</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Checks where the file came from and if it was edited or re-saved.</span>
+                </div>
+                <input type="checkbox" checked class="rounded-sm bg-surface-card border-border text-primary focus:ring-primary shrink-0">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="flex flex-col gap-1.5">
+                <label for="default-urgency" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Default urgency</label>
+                <select id="default-urgency" class="rounded bg-surface border border-border px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+                  <option>Normal — in queue</option>
+                  <option>High — within 1 hour</option>
+                  <option>Urgent — check right away</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="default-timezone" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Time zone for dates</label>
+                <select id="default-timezone" class="rounded bg-surface border border-border px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+                  <option>Use my device&#39;s time zone</option>
+                  <option>UTC</option>
+                  <option>India (UTC+5:30)</option>
+                  <option>US Eastern</option>
+                  <option>US Pacific</option>
+                  <option>UK (London)</option>
+                  <option>Central Europe</option>
+                </select>
+              </div>
+            </div>
+
+            <footer class="pt-2 flex items-center justify-end gap-3">
+              <span id="saved-preferences" data-design-text-token="label-lg" class="hidden font-label text-label-lg text-success">Saved ✓</span>
+              <button type="button" onclick="showSaved(&#39;saved-preferences&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">Save changes</button>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+    function toggleSidebar() {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+    function switchSettingsTab(name) {
+      ['profile', 'security', 'notifications', 'preferences'].forEach(t => {
+        const btn = document.getElementById('stab-' + t);
+        const panel = document.getElementById('spanel-' + t);
+        const active = t === name;
+        btn.setAttribute('aria-selected', active);
+        btn.className = active
+          ? 'pb-3 border-b-2 border-accent text-on-surface font-label text-label-lg whitespace-nowrap'
+          : 'pb-3 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap';
+        panel.classList.toggle('hidden', !active);
+      });
+    }
+    function showSaved(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+    function toggleDeleteConfirm(show) {
+      document.getElementById('delete-confirm-box').classList.toggle('hidden', !show);
+      document.getElementById('delete-account-trigger').classList.toggle('hidden', show);
+    }
+    function confirmDeleteAccount() {
+      const box = document.getElementById('delete-confirm-box');
+      box.innerHTML = '<p data-design-text-token="body-sm" class="font-body text-body-sm text-on-error-container">Account deletion requested. You will be signed out once all your cases are removed.</p>';
+    }
+  </script>
+
+
+</body></html>

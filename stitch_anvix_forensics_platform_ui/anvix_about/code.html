@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANVIX — About</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E3A8A',
+        'on-primary-container': '#DBEAFE',
+        'accent': '#06B6D4',
+        'on-accent': '#0B1120',
+        'accent-container': '#083344',
+        'on-accent-container': '#CFFAFE',
+        'surface': '#0B1120',
+        'on-surface': '#F8FAFC',
+        'on-surface-muted': '#94A3B8',
+        'surface-sidebar': '#111827',
+        'on-surface-sidebar': '#F8FAFC',
+        'surface-card': '#172033',
+        'on-surface-card': '#F8FAFC',
+        'surface-elevated': '#1E293B',
+        'on-surface-elevated': '#F8FAFC',
+        'border': '#263449',
+        'border-subtle': '#1E293B',
+        'success': '#10B981',
+        'on-success': '#052E16',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FDE68A',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'error-container': '#450A0A',
+        'on-error-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 z-30 bg-surface/80 hidden lg:hidden"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-surface-sidebar border-r border-border flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-border">
+          <div class="w-9 h-9 rounded bg-gradient-to-br from-primary to-accent flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L4.5 20H8.2L12 11.2L15.8 20H19.5L12 3Z" fill="#FFFFFF"></path>
+              <path d="M3 13.5H21" stroke="#06B6D4" stroke-width="1.75" stroke-linecap="round"></path>
+              <circle cx="12" cy="13.5" r="1.75" fill="#0B1120" stroke="#FFFFFF" stroke-width="1.25"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-wide">ANVIX</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Forensic Intelligence</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary Navigation" class="p-3 flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../new-investigation/NewInvestigation.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="scan" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">New Check</span>
+          </a>
+          <a href="../investigation-history/InvestigationHistory.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="folder" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">My Cases</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+          <div class="my-2 border-t border-border"></div>
+          <a href="../how-it-works/HowItWorks.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="help-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">How it works</span>
+          </a>
+          <a href="../about/About.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container/60 border border-primary/40 text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="info" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">About</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer Status -->
+      <div class="p-4 border-t border-border">
+        <div class="p-3 rounded bg-surface-card border border-border flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">System:</span>
+          <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-success">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="label-sm">Online</span>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-sidebar border-b border-border px-4 lg:px-gutter-lg flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleSidebar()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-card border border-border text-on-surface">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">About</h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 w-72 rounded bg-surface border border-border focus-within:border-primary transition-colors duration-state-change">
+            <i data-lucide="search" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+            <input type="search" placeholder="Search my cases..." aria-label="Search my cases" class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-on-surface placeholder-on-surface-muted focus:ring-0">
+          </div>
+
+          <button type="button" aria-label="View notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface-card border border-border text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-accent"></span>
+          </button>
+
+          <div class="flex items-center gap-2.5 pl-2 border-l border-border">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAsgf7drHC879naHXg0j93LUg3mGaEfWOcJacICPv4t0t8fh2VAn9RYJI5nGS5ljJTQqu9rpAdzGV2F5R3H2G10UfvHdJ4ez_OHR9Qpf_zZ0Q9iDxkZggLidH6P4DF1hbxegKSNpYRs2egFFxIJFw_OXPbU1aLCsc1ahzXYwubJyl1cKIj2wQ3tJHRljlljdoW2rFo7RD2fijwjtLWZ_7fftWJ1e7KITPHq-U5Wgtlf_5UVwmQv8g362cKvoyU" alt="Elena Vance" class="w-8 h-8 rounded-full object-cover border border-border">
+            <span data-design-text-token="label-lg" class="hidden sm:inline font-label text-label-lg text-on-surface">Elena Vance</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 p-4 lg:p-gutter-lg flex flex-col gap-6 max-w-6xl w-full mx-auto">
+        <!-- Brand & Mission Hero Card -->
+        <section class="bg-surface-card border border-border rounded-md p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="flex items-start gap-4 max-w-prose">
+            <div class="w-12 h-12 rounded-md bg-gradient-to-br from-primary to-accent flex items-center justify-center shrink-0">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L4.5 20H8.2L12 11.2L15.8 20H19.5L12 3Z" fill="#FFFFFF"></path>
+                <path d="M3 13.5H21" stroke="#06B6D4" stroke-width="1.75" stroke-linecap="round"></path>
+                <circle cx="12" cy="13.5" r="1.75" fill="#0B1120" stroke="#FFFFFF" stroke-width="1.25"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">ANVIX — Digital Forensic Intelligence</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-accent">Uncover What Isn&#39;t Visible.</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+                ANVIX helps security teams, journalists, compliance reviewers, and everyday users verify whether photos, videos, and audio clips are authentic or synthetically manipulated—without requiring deep forensic expertise.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <a href="../new-investigation/NewInvestigation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+              <i data-lucide="scan" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">New Check</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Core Commitments -->
+        <section aria-label="Core commitments" class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-border rounded-md p-5 flex flex-col gap-3">
+            <div class="w-9 h-9 rounded bg-primary-container/60 flex items-center justify-center text-on-primary-container shrink-0">
+              <i data-lucide="lock" class="w-4 h-4" aria-hidden="true"></i>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Private by default</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+              Every uploaded file and investigation result is scoped strictly to your account. Other users never see your case IDs, filenames, or findings.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-border rounded-md p-5 flex flex-col gap-3">
+            <div class="w-9 h-9 rounded bg-accent-container flex items-center justify-center text-on-accent-container shrink-0">
+              <i data-lucide="fingerprint" class="w-4 h-4" aria-hidden="true"></i>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tamper-evident integrity</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+              Media is fingerprinted with SHA-256 on upload and analyzed in read-only sandboxes so the original evidence never changes.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-border rounded-md p-5 flex flex-col gap-3">
+            <div class="w-9 h-9 rounded bg-success-container flex items-center justify-center text-on-success-container shrink-0">
+              <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Clear, actionable verdicts</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+              Instead of raw technical noise, ANVIX explains what each finding means in plain language and recommends your next step.
+            </p>
+          </article>
+        </section>
+
+        <!-- Platform Specifications & Support -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          <article class="h-full bg-surface-card border border-border rounded-md p-6 flex flex-col gap-4">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Supported media &amp; limits</h2>
+            <div class="divide-y divide-border">
+              <div class="py-2.5 flex items-center justify-between gap-4">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Video formats</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">MP4, MOV</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-4">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Image formats</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">PNG, JPG, WEBP</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-4">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Audio formats</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">WAV</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-4">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Maximum file size</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">2 GB per check</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-card border border-border rounded-md p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-4">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Security &amp; support</h2>
+              <div class="divide-y divide-border">
+                <div class="py-2.5 flex items-center justify-between gap-4">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Data encryption</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">AES-256 at rest · TLS 1.3</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-4">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Compliance standards</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">SOC 2 Type II · ISO 27001</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-4">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Security &amp; help desk</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent">security@anvix.io</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between gap-3 border-t border-border">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Want to see the steps in detail?</span>
+              <a href="../how-it-works/HowItWorks.html" data-design-text-token="label-lg" class="font-label text-label-lg text-accent hover:underline">Read How it works</a>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+    function toggleSidebar() {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+  </script>
+
+
+</body></html>

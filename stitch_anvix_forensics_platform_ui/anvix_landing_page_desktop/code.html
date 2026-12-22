@@ -1,0 +1,522 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANVIX — Know what&#39;s real. Spot what&#39;s fake.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E3A8A',
+        'on-primary-container': '#DBEAFE',
+        'accent': '#06B6D4',
+        'on-accent': '#0B1120',
+        'accent-container': '#083344',
+        'on-accent-container': '#CFFAFE',
+        'surface': '#0B1120',
+        'on-surface': '#F8FAFC',
+        'on-surface-muted': '#94A3B8',
+        'surface-sidebar': '#111827',
+        'on-surface-sidebar': '#F8FAFC',
+        'surface-card': '#172033',
+        'on-surface-card': '#F8FAFC',
+        'surface-elevated': '#1E293B',
+        'on-surface-elevated': '#F8FAFC',
+        'border': '#263449',
+        'border-subtle': '#1E293B',
+        'success': '#10B981',
+        'on-success': '#052E16',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FDE68A',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'error-container': '#450A0A',
+        'on-error-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .aurora-hero {
+      background-color: #0B1120;
+      background-image:
+        radial-gradient(ellipse 65% 55% at 15% 15%, rgba(37, 99, 235, 0.28), transparent 70%),
+        radial-gradient(ellipse 60% 55% at 85% 75%, rgba(6, 182, 212, 0.20), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 50% 45%, rgba(37, 99, 235, 0.12), transparent 65%);
+    }
+    .aurora-cta {
+      background-color: #0B1120;
+      background-image:
+        radial-gradient(ellipse 60% 70% at 25% 50%, rgba(37, 99, 235, 0.26), transparent 70%),
+        radial-gradient(ellipse 60% 70% at 75% 50%, rgba(6, 182, 212, 0.20), transparent 70%);
+    }
+    .dot-grid-overlay {
+      background-image: radial-gradient(rgba(248, 250, 252, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .btn-gradient-primary {
+      background: linear-gradient(135deg, #2563EB 0%, #0E7490 100%);
+    }
+    .btn-gradient-primary:hover {
+      background: linear-gradient(135deg, #1D4ED8 0%, #0891B2 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 border-b border-border/80 bg-surface/85 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+        <a href="#" class="flex items-center gap-3 shrink-0">
+          <div class="w-9 h-9 rounded bg-gradient-to-br from-primary to-accent flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L4.5 20H8.2L12 11.2L15.8 20H19.5L12 3Z" fill="#FFFFFF"></path>
+              <path d="M3 13.5H21" stroke="#06B6D4" stroke-width="1.75" stroke-linecap="round"></path>
+              <circle cx="12" cy="13.5" r="1.75" fill="#0B1120" stroke="#FFFFFF" stroke-width="1.25"></circle>
+            </svg>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-wide">ANVIX</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+          <a href="#how-it-works" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">How it works</a>
+          <a href="#features" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Features</a>
+          <a href="#faq" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">FAQ</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="../auth/LoginDesktop.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="px-4 py-2 rounded-md bg-surface-card/70 backdrop-blur-md border border-border text-on-surface font-label text-label-lg hover:bg-surface-elevated transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Log in</span>
+          </a>
+          <a href="../new-investigation/NewInvestigation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="btn-gradient-primary px-4 py-2 rounded-md text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Get started</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+      <!-- Hero Section with Strongest Aurora Mesh Gradient & Dot-Grid Overlay -->
+      <section class="relative overflow-hidden aurora-hero border-b border-border/60">
+        <div class="dot-grid-overlay">
+          <div class="max-w-7xl mx-auto px-6 py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Column: Copy & CTAs -->
+            <div class="lg:col-span-6 flex flex-col items-start gap-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-card/70 backdrop-blur-md border border-accent/40 text-on-accent-container">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Real or fake? Find out in seconds.</span>
+              </div>
+
+              <div class="flex flex-col gap-4">
+                <h1 data-design-text-token="display-md" class="font-display text-display-md text-on-surface text-balance">
+                  Know what&#39;s real. Spot what&#39;s fake.
+                </h1>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty">
+                  Upload any photo, video or audio. ANVIX checks it for edits, face swaps and AI-generated content, then explains the result in plain language.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-3 w-full sm:w-auto">
+                <div class="flex flex-wrap items-center gap-3">
+                  <a href="../new-investigation/NewInvestigation.html" class="btn-gradient-primary inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                    <i data-lucide="scan" class="w-4 h-4" aria-hidden="true"></i>
+                    <span data-design-text-token="label-lg">Get started</span>
+                  </a>
+                  <a href="#how-it-works" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-surface-card/70 backdrop-blur-md border border-border text-on-surface font-label text-label-lg hover:bg-surface-elevated transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">See how it works</span>
+                  </a>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  No technical knowledge needed.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Column: Glass Product Preview Card -->
+            <div class="lg:col-span-6">
+              <article class="bg-surface-card/75 backdrop-blur-md border border-border rounded-lg p-5 flex flex-col gap-4 shadow-xl">
+                <header class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="video" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">ceo_statement_clip.mp4</span>
+                  </div>
+                  <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container border border-error text-on-error-container">
+                    <span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Manipulated</span>
+                  </span>
+                </header>
+
+                <!-- Video Thumbnail with Highlighted Face Box -->
+                <div class="relative rounded-md overflow-hidden border border-border bg-surface">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnKpUkIcn61Xg7HwbLTmm-ng87gTqMHYEmVIQM-dZ6nxOi6NNC-rdye9p7Rwt89rCLMLpoxLSzt2iiGo6PzEfuAi_vNtLm6OabCM7uC6-6wtQ7ysqTUo-ZWxhto7aWuEntQENNU1kVtmrR035AZ9Leelh2_1pLRSqjW5c59ObbiuYsJkiXVwljHqvQdXU741jrvCwc1veT27-ezkbPvMvY-VyHEn3yFxEEQxcrk7vlxkl50yu5HOdMnC-YjQ" alt="Video preview showing highlighted face region" class="w-full h-64 object-cover">
+                  <!-- Highlighted Face Box -->
+                  <div aria-hidden="true" class="absolute top-10 left-1/2 -translate-x-1/2 w-32 h-36 rounded border-2 border-error bg-error/10">
+                    <span class="absolute -top-6 left-0 px-2 py-0.5 rounded bg-error-container border border-error text-on-error-container font-label text-label-sm">Face area flagged</span>
+                  </div>
+                </div>
+
+                <!-- Plain-Language Result Summary -->
+                <div class="p-4 rounded-md bg-error-container/40 border border-error/60 flex items-start gap-3">
+                  <i data-lucide="shield-alert" class="w-5 h-5 text-on-error-container shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <div class="flex flex-col gap-1">
+                    <p data-design-text-token="title-md" class="font-title text-title-md text-on-error-container">
+                      This video is very likely fake (96% sure).
+                    </p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                      Lip and facial movements around the mouth do not match natural speech patterns.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works (3 Glass Cards) -->
+      <section id="how-it-works" class="max-w-7xl mx-auto w-full px-6 py-20 flex flex-col gap-10">
+        <div class="flex flex-col gap-2 max-w-prose">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">How it works</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Three simple steps from upload to a clear answer.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <article class="h-full bg-surface-card/70 backdrop-blur-md border border-border rounded-lg p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="display-md" class="font-display text-display-md text-accent tabular-nums">1</span>
+              <div class="w-10 h-10 rounded-md bg-primary-container/60 border border-primary/40 flex items-center justify-center text-on-primary-container">
+                <i data-lucide="upload-cloud" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Upload your file</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">Add the photo, video or audio you want to check.</p>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-card/70 backdrop-blur-md border border-border rounded-lg p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="display-md" class="font-display text-display-md text-accent tabular-nums">2</span>
+              <div class="w-10 h-10 rounded-md bg-accent-container border border-accent/40 flex items-center justify-center text-on-accent-container">
+                <i data-lucide="scan-face" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">We check it</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">We look for signs of editing, face swaps and AI-generated content.</p>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-card/70 backdrop-blur-md border border-border rounded-lg p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="display-md" class="font-display text-display-md text-accent tabular-nums">3</span>
+              <div class="w-10 h-10 rounded-md bg-success-container border border-success/40 flex items-center justify-center text-on-success-container">
+                <i data-lucide="file-check-2" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Get your result</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">You get a clear answer, an explanation and a report you can download.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Features (6 Glass Cards) -->
+      <section id="features" class="max-w-7xl mx-auto w-full px-6 py-16 flex flex-col gap-10">
+        <div class="flex flex-col gap-2 max-w-prose">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Built for clarity and trust</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Everything you need in New Check and My Cases, without confusing charts.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          <article class="h-full bg-surface-card/70 backdrop-blur-md border border-border rounded-lg p-5 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-md bg-primary-container/60 flex items-center justify-center text-on-primary-container shrink-0">
+              <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Works with photos, videos and audio</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Check common image, video and voice files in one place.</p>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-card/70 backdrop-blur-md border border-border rounded-lg p-5 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-md bg-accent-container flex items-center justify-center text-on-accent-container shrink-0">
+              <i data-lucide="message-square-text" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Clear answers in plain language</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Every result explains what we found and what to do next.</p>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-card/70 backdrop-blur-md border border-border rounded-lg p-5 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-md bg-error-container flex items-center justify-center text-on-error-container shrink-0">
+              <i data-lucide="crosshair" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Highlights the suspicious areas on the file</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">See exactly which part of a photo or video frame looks altered.</p>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-card/70 backdrop-blur-md border border-border rounded-lg p-5 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-md bg-primary-container/60 flex items-center justify-center text-on-primary-container shrink-0">
+              <i data-lucide="download" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Downloadable report for every case</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Save or share a clean summary from My Cases whenever you need it.</p>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-card/70 backdrop-blur-md border border-border rounded-lg p-5 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-md bg-success-container flex items-center justify-center text-on-success-container shrink-0">
+              <i data-lucide="lock" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Your cases stay private to you</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Only your account can view your uploaded files and results.</p>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-card/70 backdrop-blur-md border border-border rounded-lg p-5 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-md bg-accent-container flex items-center justify-center text-on-accent-container shrink-0">
+              <i data-lucide="zap" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Fast results</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Start a New Check and get your answer in seconds.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Understand Your Result (3 Badge Cards) -->
+      <section class="max-w-7xl mx-auto w-full px-6 py-16 flex flex-col gap-8">
+        <div class="flex flex-col gap-2 max-w-prose">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Understand your result</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Every check ends with one of three clear labels.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <article class="h-full bg-surface-card/70 backdrop-blur-md border border-border rounded-lg p-6 flex flex-col gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container border border-success text-on-success-container">
+                <span class="w-2 h-2 rounded-full bg-success"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Authentic</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">We found no signs of editing.</p>
+          </article>
+
+          <article class="h-full bg-surface-card/70 backdrop-blur-md border border-border rounded-lg p-6 flex flex-col gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container border border-warning text-on-warning-container">
+                <span class="w-2 h-2 rounded-full bg-warning"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Suspicious</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">Some signs of editing were found. We recommend a closer look.</p>
+          </article>
+
+          <article class="h-full bg-surface-card/70 backdrop-blur-md border border-border rounded-lg p-6 flex flex-col gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container border border-error text-on-error-container">
+                <span class="w-2 h-2 rounded-full bg-error"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Manipulated</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">Strong signs the file was altered or AI-generated.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Your Files Stay Private -->
+      <section class="max-w-7xl mx-auto w-full px-6 py-12">
+        <article class="bg-surface-card/70 backdrop-blur-md border border-border rounded-lg p-8 flex flex-col md:flex-row items-start md:items-center gap-6">
+          <div class="w-14 h-14 rounded-lg bg-primary-container/60 border border-primary/40 flex items-center justify-center text-on-primary-container shrink-0">
+            <i data-lucide="shield-check" class="w-7 h-7" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-2 max-w-prose">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Your files stay private</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+              Every file you upload is visible only in your own My Cases workspace. [Privacy policy details: describe how uploaded files are stored, protected, and deleted upon request.]
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+              Questions about privacy? Reach us at [support email].
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- FAQ (4 Collapsible Items) -->
+      <section id="faq" class="max-w-4xl mx-auto w-full px-6 py-16 flex flex-col gap-6">
+        <div class="flex flex-col gap-2 text-center">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Frequently asked questions</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Simple answers before you run your first check.</p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <details class="group bg-surface-card/70 backdrop-blur-md border border-border rounded-lg p-5" open>
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-on-surface">
+              <span>What file types can I upload?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+            </summary>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted pt-3 text-pretty">
+              You can upload common photo, video and audio files including MP4, MOV, PNG, JPG, WEBP and WAV.
+            </p>
+          </details>
+
+          <details class="group bg-surface-card/70 backdrop-blur-md border border-border rounded-lg p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-on-surface">
+              <span>Is my file private?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+            </summary>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted pt-3 text-pretty">
+              Yes. Your uploads and results appear only in your own My Cases list and are never shown to other users. [Privacy policy details]
+            </p>
+          </details>
+
+          <details class="group bg-surface-card/70 backdrop-blur-md border border-border rounded-lg p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-on-surface">
+              <span>How long does a check take?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+            </summary>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted pt-3 text-pretty">
+              Most photos, short clips and audio files finish in a few seconds. Larger video files may take a little longer.
+            </p>
+          </details>
+
+          <details class="group bg-surface-card/70 backdrop-blur-md border border-border rounded-lg p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-on-surface">
+              <span>What does the percentage mean?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+            </summary>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted pt-3 text-pretty">
+              It shows how sure ANVIX is about the verdict—for example, 96% sure means strong signs were found that the file was edited or AI-generated.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Final Call-to-Action Band with Gradient Glow -->
+      <section class="relative overflow-hidden aurora-cta border-t border-border/60">
+        <div class="dot-grid-overlay">
+          <div class="max-w-4xl mx-auto px-6 py-20 flex flex-col items-center text-center gap-6">
+            <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-surface text-balance">
+              Check your first file today
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              It only takes a few seconds.
+            </p>
+            <a href="../new-investigation/NewInvestigation.html" class="btn-gradient-primary inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="scan" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Get started</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-border bg-surface-sidebar">
+      <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded bg-gradient-to-br from-primary to-accent flex items-center justify-center shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L4.5 20H8.2L12 11.2L15.8 20H19.5L12 3Z" fill="#FFFFFF"></path>
+              <path d="M3 13.5H21" stroke="#06B6D4" stroke-width="1.75" stroke-linecap="round"></path>
+              <circle cx="12" cy="13.5" r="1.75" fill="#0B1120" stroke="#FFFFFF" stroke-width="1.25"></circle>
+            </svg>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">ANVIX</span>
+        </div>
+
+        <nav aria-label="Footer Navigation" class="flex flex-wrap items-center justify-center gap-6">
+          <a href="../how-it-works/HowItWorks.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">How it works</a>
+          <a href="../about/About.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">About</a>
+          <a href="#privacy" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Privacy</a>
+          <a href="mailto:support@example.com" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Contact</a>
+        </nav>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+          © [Year] [Company name]. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

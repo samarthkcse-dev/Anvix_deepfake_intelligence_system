@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#091020" />
+      <stop offset="50%" stop-color="#0D162B" />
+      <stop offset="100%" stop-color="#070D19" />
+    </linearGradient>
+    <linearGradient id="cyanBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <radialGradient id="centerGlow" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.18" />
+      <stop offset="60%" stop-color="#2563EB" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#0B1120" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1E293B" stroke-width="0.8" />
+    </pattern>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bgGrad)" />
+  <rect width="640" height="360" fill="url(#grid)" opacity="0.7" />
+  <rect width="640" height="360" fill="url(#centerGlow)" />
+
+  <!-- Outer calibration frame -->
+  <rect x="28" y="24" width="584" height="312" rx="8" stroke="#263449" stroke-width="1" stroke-dasharray="4 4" />
+
+  <!-- Face bounding box (380x380 normalized ROI) -->
+  <rect x="200" y="46" width="240" height="268" rx="4" stroke="url(#cyanBlue)" stroke-width="1.5" fill="#0B1120" fill-opacity="0.35" />
+  <!-- Corner reticles -->
+  <path d="M200 66 V46 H220 M420 46 H440 V66 M200 294 V314 H220 M420 314 H440 V294" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- Stylized head & facial landmark wireframe -->
+  <path d="M320 74 C272 74 242 114 242 168 C242 224 274 278 320 286 C366 278 398 224 398 168 C398 114 368 74 320 74 Z" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.25" fill="#0E172A" fill-opacity="0.5" />
+  <!-- Jaw & cheek mesh lines -->
+  <path d="M248 158 L280 148 L320 156 L360 148 L392 158" stroke="#06B6D4" stroke-opacity="0.45" stroke-width="1" />
+  <path d="M254 198 L292 184 L320 198 L348 184 L386 198" stroke="#06B6D4" stroke-opacity="0.45" stroke-width="1" />
+  <path d="M270 238 L320 226 L370 238" stroke="#2563EB" stroke-opacity="0.6" stroke-width="1" />
+  <path d="M320 82 V284" stroke="#06B6D4" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 3" />
+
+  <!-- Eye regions -->
+  <ellipse cx="286" cy="148" rx="18" ry="8" stroke="#22D3EE" stroke-width="1.2" fill="#06B6D4" fill-opacity="0.08" />
+  <ellipse cx="354" cy="148" rx="18" ry="8" stroke="#22D3EE" stroke-width="1.2" fill="#06B6D4" fill-opacity="0.08" />
+  <circle cx="286" cy="148" r="3" fill="#22D3EE" />
+  <circle cx="354" cy="148" r="3" fill="#22D3EE" />
+
+  <!-- Nose & mouth mesh -->
+  <path d="M320 148 L312 186 L320 192 L328 186 Z" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1" fill="none" />
+  <path d="M292 224 Q320 214 348 224 Q320 238 292 224 Z" stroke="#22D3EE" stroke-width="1.3" fill="#06B6D4" fill-opacity="0.1" />
+
+  <!-- Landmark nodes -->
+  <g fill="#38BDF8">
+    <circle cx="268" cy="134" r="2.2" />
+    <circle cx="286" cy="130" r="2.2" />
+    <circle cx="304" cy="135" r="2.2" />
+    <circle cx="336" cy="135" r="2.2" />
+    <circle cx="354" cy="130" r="2.2" />
+    <circle cx="372" cy="134" r="2.2" />
+    <circle cx="292" cy="224" r="2.2" />
+    <circle cx="320" cy="219" r="2.2" />
+    <circle cx="348" cy="224" r="2.2" />
+    <circle cx="320" cy="286" r="2.5" />
+    <circle cx="258" cy="212" r="2" />
+    <circle cx="382" cy="212" r="2" />
+  </g>
+
+  <!-- Left telemetry bars -->
+  <g opacity="0.85">
+    <rect x="48" y="64" width="116" height="6" rx="3" fill="#1E293B" />
+    <rect x="48" y="64" width="84" height="6" rx="3" fill="url(#cyanBlue)" />
+    <rect x="48" y="82" width="116" height="6" rx="3" fill="#1E293B" />
+    <rect x="48" y="82" width="96" height="6" rx="3" fill="#06B6D4" />
+    <rect x="48" y="100" width="116" height="6" rx="3" fill="#1E293B" />
+    <rect x="48" y="100" width="62" height="6" rx="3" fill="#3B82F6" />
+  </g>
+
+  <!-- Right frequency / tensor matrix -->
+  <g opacity="0.85">
+    <rect x="476" y="64" width="116" height="72" rx="6" fill="#0B1120" stroke="#263449" stroke-width="1" />
+    <path d="M488 118 L504 102 L518 110 L534 86 L548 98 L564 78 L580 92" stroke="#22D3EE" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <circle cx="534" cy="86" r="3" fill="#22D3EE" />
+    <circle cx="564" cy="78" r="3" fill="#3B82F6" />
+  </g>
+
+  <!-- Bottom status pills -->
+  <rect x="48" y="284" width="116" height="26" rx="4" fill="#111827" stroke="#263449" />
+  <circle cx="62" cy="297" r="3.5" fill="#10B981" />
+  <rect x="74" y="294" width="72" height="6" rx="3" fill="#334155" />
+
+  <rect x="476" y="284" width="116" height="26" rx="4" fill="#111827" stroke="#263449" />
+  <circle cx="490" cy="297" r="3.5" fill="#06B6D4" />
+  <rect x="502" y="294" width="72" height="6" rx="3" fill="#334155" />
+</svg>
