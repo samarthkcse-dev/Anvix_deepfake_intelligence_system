@@ -156,7 +156,7 @@ Scoring rules for each feature_breakdown item:
             ],
             generationConfig: {
               temperature: 0.2,
-              maxOutputTokens: 1400,
+              maxOutputTokens: 4096,
               responseMimeType: 'application/json',
             },
           }),
@@ -262,7 +262,7 @@ Advise the user on what to check next (such as reviewing the heatmap overlay, ch
           contents: [{ role: 'user', parts: [{ text: prompt }] }],
           generationConfig: {
             temperature: 0.25,
-            maxOutputTokens: 650,
+            maxOutputTokens: 2048,
           },
         }),
       }

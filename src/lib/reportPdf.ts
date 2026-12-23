@@ -182,11 +182,17 @@ export function downloadForensicPdfReport(report: ForensicReportInput): void {
     const expParagraphs = (
       report.explanation.ai_narrative
         ? [
+            report.explanation.visual_summary
+              ? `Visual Forensic Summary (${report.explanation.image_type || 'Image'}): ${report.explanation.visual_summary}`
+              : null,
             report.explanation.ai_narrative,
             report.explanation.occlusion_summary,
             report.explanation.technical_interpretation,
           ]
         : [
+            report.explanation.visual_summary
+              ? `Visual Forensic Summary (${report.explanation.image_type || 'Image'}): ${report.explanation.visual_summary}`
+              : null,
             report.explanation.decision_analysis,
             fallbackPatternNote,
             report.explanation.occlusion_summary,
@@ -199,6 +205,30 @@ export function downloadForensicPdfReport(report: ForensicReportInput): void {
       ensureSpace(lines.length * 4.5 + 3)
       doc.text(lines, margin + 1, y)
       y += lines.length * 4.5 + 2.5
+    }
+
+    const breakdown = report.explanation.feature_breakdown ?? []
+    if (breakdown.length > 0) {
+      ensureSpace(12)
+      doc.setFont('helvetica', 'bold')
+      doc.setFontSize(9.5)
+      doc.text('Feature-by-Feature Visual Breakdown:', margin + 1, y)
+      y += 5
+      doc.setFontSize(8.5)
+      for (const item of breakdown) {
+        const obsLines = doc.splitTextToSize(item.observation, contentWidth - 8)
+        ensureSpace(obsLines.length * 4 + 7)
+        const tag = item.status.toUpperCase()
+        doc.setFont('helvetica', 'bold')
+        doc.setTextColor(15, 23, 42)
+        doc.text(`• ${item.category} [${tag} — ${item.score_pct}%]`, margin + 2, y)
+        y += 4
+        doc.setFont('helvetica', 'normal')
+        doc.setTextColor(71, 85, 105)
+        doc.text(obsLines, margin + 5, y)
+        y += obsLines.length * 4 + 2
+      }
+      doc.setTextColor(30, 41, 59)
     }
   }
 
