@@ -19,6 +19,13 @@ export interface OcclusionRegion {
   occluded_score?: number | null
 }
 
+export interface FeatureBreakdownItem {
+  category: string
+  score_pct: number
+  status: 'pass' | 'warning' | 'flag'
+  observation: string
+}
+
 export interface TechnicalExplanation {
   classification_result: {
     predicted_class: string
@@ -32,6 +39,9 @@ export interface TechnicalExplanation {
   technical_interpretation: string
   forensic_limitation: string
   ai_narrative?: string | null
+  image_type?: string | null
+  visual_summary?: string | null
+  feature_breakdown?: FeatureBreakdownItem[] | null
 }
 
 export interface FrameFinding {

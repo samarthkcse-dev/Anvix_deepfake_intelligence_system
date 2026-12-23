@@ -240,11 +240,14 @@ export function NewCheckPage() {
     try {
       const result = await detectMedia(selectedFile)
       if (result.status === 'completed') {
-        const aiNarrative = await generateAiReportExplanation(result)
-        if (aiNarrative && result.explanation) {
+        const aiResult = await generateAiReportExplanation(result, selectedFile)
+        if (aiResult && result.explanation) {
           result.explanation = {
             ...result.explanation,
-            ai_narrative: aiNarrative,
+            ai_narrative: aiResult.narrative,
+            image_type: aiResult.image_type ?? null,
+            visual_summary: aiResult.visual_summary ?? null,
+            feature_breakdown: aiResult.feature_breakdown ?? null,
           }
         }
         const { error: creditErr } = await deductCredits(checkCost)
@@ -1201,12 +1204,88 @@ export function NewCheckPage() {
               )}
 
               {scanResult.explanation && (
-                <div className="rounded-lg border border-border bg-surface p-5 space-y-3">
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-cyan-400">
-                    ANVIX Technical AI Explanation
+                <div className="rounded-lg border border-border bg-surface p-5 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-mono text-[11px] uppercase tracking-wider text-cyan-400">
+                      ANVIX Technical AI Explanation
+                    </div>
+                    {scanResult.explanation.image_type && (
+                      <span className="rounded-full border border-border bg-surface-card px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-on-surface-muted">
+                        Image Type: {scanResult.explanation.image_type}
+                      </span>
+                    )}
                   </div>
+
+                  {scanResult.explanation.visual_summary && (
+                    <div className="rounded-md border border-cyan-500/25 bg-cyan-500/[0.06] p-4">
+                      <div className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-cyan-300">
+                        Visual Forensic Summary (Image-Specific)
+                      </div>
+                      <p className="font-body text-body-sm leading-relaxed text-on-surface">
+                        {scanResult.explanation.visual_summary}
+                      </p>
+                    </div>
+                  )}
+
+                  {scanResult.explanation.feature_breakdown &&
+                    scanResult.explanation.feature_breakdown.length > 0 && (
+                      <div className="space-y-2.5">
+                        <div className="font-mono text-[10px] uppercase tracking-wider text-on-surface-muted">
+                          Detailed Feature-by-Feature Breakdown
+                        </div>
+                        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+                          {scanResult.explanation.feature_breakdown.map((item) => {
+                            const isFlag = item.status === 'flag'
+                            const isWarning = item.status === 'warning'
+                            const cardBorder = isFlag
+                              ? 'border-error/45 bg-error-container/15'
+                              : isWarning
+                                ? 'border-warning/45 bg-warning-container/15'
+                                : 'border-border bg-surface-card'
+                            const scoreColor = isFlag
+                              ? 'text-error'
+                              : isWarning
+                                ? 'text-warning'
+                                : 'text-success'
+                            const badgeClasses = isFlag
+                              ? 'bg-error text-white'
+                              : isWarning
+                                ? 'bg-warning text-black'
+                                : 'bg-success/20 text-success border border-success/30'
+                            const badgeLabel = isFlag ? 'FLAG' : isWarning ? 'WARNING' : 'PASS'
+
+                            return (
+                              <div
+                                key={item.category}
+                                className={`rounded-lg border p-3.5 transition-colors ${cardBorder}`}
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <div className="flex items-center gap-2">
+                                    <span className="font-label text-label-md text-on-surface">
+                                      {item.category}
+                                    </span>
+                                    <span
+                                      className={`rounded-full px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider ${badgeClasses}`}
+                                    >
+                                      {badgeLabel}
+                                    </span>
+                                  </div>
+                                  <span className={`font-mono text-sm font-bold ${scoreColor}`}>
+                                    {item.score_pct}%
+                                  </span>
+                                </div>
+                                <p className="mt-2 font-body text-xs leading-relaxed text-on-surface-muted">
+                                  {item.observation}
+                                </p>
+                              </div>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    )}
+
                   {scanResult.explanation.ai_narrative && (
-                    <div className="whitespace-pre-line rounded-md border border-cyan-500/25 bg-cyan-500/[0.06] p-4 font-body text-body-sm leading-relaxed text-on-surface">
+                    <div className="whitespace-pre-line rounded-md border border-border bg-surface-card p-4 font-body text-body-sm leading-relaxed text-on-surface">
                       {scanResult.explanation.ai_narrative}
                     </div>
                   )}
