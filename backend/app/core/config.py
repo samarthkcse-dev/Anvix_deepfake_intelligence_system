@@ -17,6 +17,8 @@ class Settings(BaseSettings):
 
     # Comma-separated allowed CORS origins for the Vite frontend
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    # Optional regex for dynamic preview origins (e.g. Vercel preview URLs)
+    cors_origin_regex: str = r"https://.*\.vercel\.app"
 
     # Upload validation
     max_upload_mb: int = 50
