@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import { AuthProvider } from './context/AuthContext'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { SupportChatbot } from './components/SupportChatbot'
@@ -57,6 +58,7 @@ export function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <SupportChatbot />
+        <Analytics />
       </BrowserRouter>
     </AuthProvider>
   )
