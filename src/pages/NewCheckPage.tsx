@@ -4,8 +4,10 @@ import {
   AlertCircle,
   Check,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   Cpu,
+  Crown,
   Download,
   FileAudio,
   FileImage,
@@ -20,6 +22,7 @@ import {
   Sparkles,
   Trash2,
   UploadCloud,
+  X,
   Zap,
 } from 'lucide-react'
 import { AppLayout } from '../components/AppLayout'
@@ -64,6 +67,43 @@ async function computeSha256(file: File): Promise<string> {
     .join('')
 }
 
+function getVerdictPresentation(scanResult: DetectionResponse) {
+  const verdict = scanResult.verdict ?? 'suspicious'
+  if (verdict === 'authentic') {
+    const pct = Math.round((scanResult.probabilities?.real ?? scanResult.confidence ?? 0) * 1000) / 10
+    return {
+      headline: 'Likely Authentic (Real)',
+      summary:
+        'No strong manipulation indicators were detected. The model classifies this media as authentic.',
+      meterLabel: 'Authenticity Confidence',
+      meterPct: pct,
+      barClass: 'bg-success',
+      containerClass: 'border-success/35 bg-success-container/20',
+    }
+  }
+  if (verdict === 'manipulated') {
+    const pct = Math.round((scanResult.probabilities?.fake ?? scanResult.confidence ?? 0) * 1000) / 10
+    return {
+      headline: 'Likely Manipulated (AI / Deepfake)',
+      summary: 'Strong synthetic or manipulation indicators were detected in this media.',
+      meterLabel: 'Manipulation Confidence',
+      meterPct: pct,
+      barClass: 'bg-error',
+      containerClass: 'border-error/35 bg-error-container/20',
+    }
+  }
+  const pct = Math.round((scanResult.probabilities?.fake ?? scanResult.confidence ?? 0) * 1000) / 10
+  return {
+    headline: 'Inconclusive / Suspicious',
+    summary:
+      'Mixed forensic signals detected. Manual review is recommended before drawing conclusions.',
+    meterLabel: 'Manipulation Risk',
+    meterPct: pct,
+    barClass: 'bg-warning',
+    containerClass: 'border-warning/35 bg-warning-container/20',
+  }
+}
+
 export function NewCheckPage() {
   const { user, profile, deductCredits } = useAuth()
   const inputRef = useRef<HTMLInputElement>(null)
@@ -79,6 +119,8 @@ export function NewCheckPage() {
   const [scanError, setScanError] = useState<string | null>(null)
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
   const [saveError, setSaveError] = useState<string | null>(null)
+  const [showTechnicalDetails, setShowTechnicalDetails] = useState(false)
+  const [showProModal, setShowProModal] = useState(false)
 
   const [checks, setChecks] = useState({
     faceAndLip: true,
@@ -182,8 +224,9 @@ export function NewCheckPage() {
     if (!selectedFile || !canRunCheck || isScanning) return
     if (!hasEnoughCredits) {
       setScanError(
-        `Insufficient credits (${userCredits} remaining, ${checkCost} required). Free accounts include 1,000 starting credits (4–5 checks).`
+        `Your free credits are over (${userCredits} remaining, ${checkCost} required). Come back next month for your free refresh, or buy ANVIX Pro to continue scanning.`
       )
+      setShowProModal(true)
       return
     }
 
@@ -192,6 +235,7 @@ export function NewCheckPage() {
     setScanError(null)
     setSaveStatus('idle')
     setSaveError(null)
+    setShowTechnicalDetails(false)
 
     try {
       const result = await detectMedia(selectedFile)
@@ -627,12 +671,38 @@ export function NewCheckPage() {
             })}
           </div>
 
+          {!hasEnoughCredits && (
+            <div className="mt-5 flex flex-col gap-3 rounded-lg border border-warning/40 bg-warning-container/20 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3">
+                <Crown className="mt-0.5 h-5 w-5 shrink-0 text-warning" strokeWidth={1.75} />
+                <div>
+                  <div className="font-label text-label-lg text-on-surface">
+                    Your free credits are over
+                  </div>
+                  <p className="mt-0.5 font-body text-body-sm text-on-surface-muted">
+                    You have {userCredits} credits left ({checkCost} required for this scan). Come
+                    back next month for your free credit refresh, or buy ANVIX Pro to continue
+                    scanning right away.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowProModal(true)}
+                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md btn-gradient-primary px-4 py-2 font-label text-label-sm text-on-primary shadow-sm transition-all duration-state-change"
+              >
+                <Crown className="h-3.5 w-3.5" strokeWidth={2} />
+                <span>Buy ANVIX Pro</span>
+              </button>
+            </div>
+          )}
+
           <div className="mt-5 flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
             <span className="font-body text-body-sm text-on-surface-muted">
               {!selectedFile
                 ? `Upload a media file in Step 01 to enable forensic scanning (${userCredits} credits available).`
                 : !hasEnoughCredits
-                  ? `Insufficient credits (${userCredits} remaining, ${checkCost} required for this check).`
+                  ? `Free credits exhausted (${userCredits} remaining, ${checkCost} required). Come back next month or buy Pro.`
                   : selectedCount === 0
                     ? 'Select at least one forensic engine to run.'
                     : `Ready to inspect ${selectedFile.name} (${checkCost} credits · ${userCredits} remaining).`}
@@ -946,55 +1016,108 @@ export function NewCheckPage() {
             </div>
           ) : (
             <div className="animate-fade-in space-y-4">
-              <div className="grid grid-cols-1 gap-4 rounded-lg border border-border bg-surface p-5 sm:grid-cols-4">
-                <div>
-                  <div className="mb-1 font-mono text-[10px] uppercase tracking-wider text-on-surface-muted">
-                    Verdict
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    {scanResult.verdict && <StatusBadge variant={scanResult.verdict} size="md" />}
-                    {scanResult.predicted_label && (
-                      <span className="font-mono text-xs uppercase text-on-surface-muted">
-                        ({scanResult.predicted_label})
-                      </span>
-                    )}
-                  </div>
-                </div>
-                <div>
-                  <div className="mb-1 font-mono text-[10px] uppercase tracking-wider text-on-surface-muted">
-                    Model Score
-                  </div>
-                  <div className="font-mono text-lg font-semibold text-on-surface">
-                    {scanResult.confidence !== null
-                      ? `${(scanResult.confidence * 100).toFixed(2)}%`
-                      : 'N/A'}
-                  </div>
-                  {scanResult.score_margin !== undefined && scanResult.score_margin !== null && (
-                    <div className="font-mono text-[11px] text-on-surface-muted">
-                      Margin: {(scanResult.score_margin * 100).toFixed(2)} pts
+              {(() => {
+                const vp = getVerdictPresentation(scanResult)
+                return (
+                  <div className={`rounded-lg border p-5 ${vp.containerClass}`}>
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          {scanResult.verdict && (
+                            <StatusBadge variant={scanResult.verdict} size="md" />
+                          )}
+                          <h3 className="font-display text-lg font-semibold text-on-surface">
+                            {vp.headline}
+                          </h3>
+                        </div>
+                        <p className="font-body text-body-sm text-on-surface-muted">{vp.summary}</p>
+                      </div>
+                      <div className="shrink-0 text-left sm:text-right">
+                        <div className="font-mono text-[10px] uppercase tracking-wider text-on-surface-muted">
+                          Processing Time
+                        </div>
+                        <div className="font-mono text-xs text-cyan-300">
+                          {scanResult.processing_time_ms} ms ({scanResult.frames_analyzed} frame
+                          {scanResult.frames_analyzed === 1 ? '' : 's'})
+                        </div>
+                      </div>
                     </div>
-                  )}
-                </div>
-                <div>
-                  <div className="mb-1 font-mono text-[10px] uppercase tracking-wider text-on-surface-muted">
-                    Class Probabilities
+
+                    <div className="mt-4">
+                      <div className="mb-1.5 flex items-center justify-between text-xs">
+                        <span className="font-mono uppercase tracking-wider text-on-surface-muted">
+                          {vp.meterLabel}
+                        </span>
+                        <span className="font-mono font-semibold text-on-surface">
+                          {vp.meterPct.toFixed(1)}%
+                        </span>
+                      </div>
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-surface-elevated">
+                        <div
+                          className={`h-full rounded-full transition-all duration-500 ${vp.barClass}`}
+                          style={{ width: `${Math.min(100, Math.max(0, vp.meterPct))}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="mt-4 border-t border-border/60 pt-3">
+                      <button
+                        type="button"
+                        onClick={() => setShowTechnicalDetails((prev) => !prev)}
+                        className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-on-surface-muted transition-colors hover:text-on-surface"
+                      >
+                        <ChevronDown
+                          className={`h-3.5 w-3.5 transition-transform ${
+                            showTechnicalDetails ? 'rotate-180' : ''
+                          }`}
+                          strokeWidth={2}
+                        />
+                        <span>
+                          {showTechnicalDetails
+                            ? 'Hide Technical Model Details'
+                            : 'Show Technical Model Details'}
+                        </span>
+                      </button>
+
+                      {showTechnicalDetails && (
+                        <div className="mt-3 grid grid-cols-1 gap-3 rounded-md border border-border bg-surface/80 p-3 sm:grid-cols-3">
+                          <div>
+                            <div className="mb-0.5 font-mono text-[10px] uppercase tracking-wider text-on-surface-muted">
+                              Model Confidence
+                            </div>
+                            <div className="font-mono text-xs text-on-surface">
+                              {scanResult.confidence !== null
+                                ? `${(scanResult.confidence * 100).toFixed(2)}%`
+                                : 'N/A'}
+                              {scanResult.score_margin !== undefined &&
+                                scanResult.score_margin !== null &&
+                                ` (Margin: ${(scanResult.score_margin * 100).toFixed(2)} pts)`}
+                            </div>
+                          </div>
+                          <div>
+                            <div className="mb-0.5 font-mono text-[10px] uppercase tracking-wider text-on-surface-muted">
+                              Raw Class Probabilities
+                            </div>
+                            <div className="font-mono text-xs text-on-surface">
+                              {scanResult.probabilities
+                                ? `Real ${(scanResult.probabilities.real * 100).toFixed(2)}% · Fake ${(scanResult.probabilities.fake * 100).toFixed(2)}%`
+                                : 'N/A'}
+                            </div>
+                          </div>
+                          <div>
+                            <div className="mb-0.5 font-mono text-[10px] uppercase tracking-wider text-on-surface-muted">
+                              Model ID
+                            </div>
+                            <div className="truncate font-mono text-xs text-on-surface-muted">
+                              {scanResult.model_id}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                  <div className="font-mono text-xs text-on-surface">
-                    {scanResult.probabilities
-                      ? `Real ${(scanResult.probabilities.real * 100).toFixed(2)}% · Fake ${(scanResult.probabilities.fake * 100).toFixed(2)}%`
-                      : 'N/A'}
-                  </div>
-                </div>
-                <div>
-                  <div className="mb-1 font-mono text-[10px] uppercase tracking-wider text-on-surface-muted">
-                    Processing Time
-                  </div>
-                  <div className="font-mono text-xs text-cyan-300">
-                    {scanResult.processing_time_ms} ms ({scanResult.frames_analyzed} frame
-                    {scanResult.frames_analyzed === 1 ? '' : 's'})
-                  </div>
-                </div>
-              </div>
+                )
+              })()}
 
               {(scanResult.heatmap_base64 || scanResult.overlay_base64) && (
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -1228,6 +1351,90 @@ export function NewCheckPage() {
           )}
         </section>
       </div>
+
+      {showProModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="anvix-pro-modal-title"
+        >
+          <div className="relative w-full max-w-lg rounded-xl border border-border bg-surface-card p-6 shadow-2xl">
+            <button
+              type="button"
+              onClick={() => setShowProModal(false)}
+              className="absolute right-4 top-4 rounded-md p-1 text-on-surface-muted transition-colors hover:bg-surface-elevated hover:text-on-surface"
+              aria-label="Close upgrade modal"
+            >
+              <X className="h-4 w-4" strokeWidth={2} />
+            </button>
+
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-warning-container/40 text-warning">
+                <Crown className="h-5 w-5" strokeWidth={1.75} />
+              </div>
+              <div>
+                <h2
+                  id="anvix-pro-modal-title"
+                  className="font-display text-lg font-semibold text-on-surface"
+                >
+                  Free Monthly Credits Exhausted
+                </h2>
+                <p className="font-body text-body-sm text-on-surface-muted">
+                  Come back next month for a free refresh, or upgrade to ANVIX Pro.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="rounded-lg border border-border bg-surface p-4">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-on-surface-muted">
+                  Free Plan
+                </div>
+                <div className="mt-1 font-display text-base font-semibold text-on-surface">
+                  1,000 Credits / mo
+                </div>
+                <ul className="mt-2.5 space-y-1.5 font-body text-xs text-on-surface-muted">
+                  <li>• 4–5 forensic scans per month</li>
+                  <li>• Standard GPU inference queue</li>
+                  <li>• Automatic refresh next month</li>
+                </ul>
+              </div>
+              <div className="rounded-lg border border-cyan-500/40 bg-cyan-950/20 p-4">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-cyan-300">
+                  ANVIX Pro
+                </div>
+                <div className="mt-1 font-display text-base font-semibold text-on-surface">
+                  25,000 Credits / mo
+                </div>
+                <ul className="mt-2.5 space-y-1.5 font-body text-xs text-on-surface">
+                  <li>• 100+ image & video scans</li>
+                  <li>• Priority cloud GPU processing</li>
+                  <li>• Full PDF forensic reports</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                onClick={() => setShowProModal(false)}
+                className="rounded-md border border-border bg-surface px-4 py-2 font-label text-label-sm text-on-surface-muted transition-colors hover:text-on-surface"
+              >
+                Come Back Next Month
+              </button>
+              <Link
+                to="/settings"
+                onClick={() => setShowProModal(false)}
+                className="inline-flex items-center justify-center gap-1.5 rounded-md btn-gradient-primary px-4 py-2 font-label text-label-sm text-on-primary shadow-sm"
+              >
+                <Crown className="h-3.5 w-3.5" strokeWidth={2} />
+                <span>Upgrade to Pro</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </AppLayout>
   )
 }
