@@ -242,12 +242,46 @@ export function NewCheckPage() {
       if (result.status === 'completed') {
         const aiResult = await generateAiReportExplanation(result, selectedFile)
         if (aiResult && result.explanation) {
+          const breakdown = aiResult.feature_breakdown ?? []
+          const flagCount = breakdown.filter((b) => b.status === 'flag').length
+          const warningCount = breakdown.filter((b) => b.status === 'warning').length
+          const visualRiskPct = aiResult.visual_ai_risk_pct
+
           result.explanation = {
             ...result.explanation,
             ai_narrative: aiResult.narrative,
             image_type: aiResult.image_type ?? null,
             visual_summary: aiResult.visual_summary ?? null,
-            feature_breakdown: aiResult.feature_breakdown ?? null,
+            visual_ai_risk_pct: visualRiskPct ?? null,
+            feature_breakdown: breakdown.length > 0 ? breakdown : null,
+          }
+
+          if (visualRiskPct !== undefined) {
+            const visualRisk = visualRiskPct / 100
+            if (visualRiskPct >= 65 || flagCount >= 1) {
+              const fusedFake = Math.max(result.probabilities?.fake ?? 0, visualRisk)
+              result.verdict = 'manipulated'
+              result.predicted_label = 'fake'
+              result.confidence = Number(fusedFake.toFixed(4))
+              result.probabilities = {
+                real: Number((1 - fusedFake).toFixed(4)),
+                fake: Number(fusedFake.toFixed(4)),
+              }
+              result.score_margin = Number(Math.abs(1 - 2 * fusedFake).toFixed(4))
+            } else if (
+              (visualRiskPct >= 35 || warningCount >= 2) &&
+              result.verdict === 'authentic'
+            ) {
+              const fusedFake = Math.max(result.probabilities?.fake ?? 0, visualRisk)
+              result.verdict = 'suspicious'
+              result.predicted_label = 'suspicious'
+              result.confidence = Number(Math.max(fusedFake, 1 - fusedFake).toFixed(4))
+              result.probabilities = {
+                real: Number((1 - fusedFake).toFixed(4)),
+                fake: Number(fusedFake.toFixed(4)),
+              }
+              result.score_margin = Number(Math.abs(1 - 2 * fusedFake).toFixed(4))
+            }
           }
         }
         const { error: creditErr } = await deductCredits(checkCost)

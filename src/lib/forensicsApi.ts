@@ -41,6 +41,7 @@ export interface TechnicalExplanation {
   ai_narrative?: string | null
   image_type?: string | null
   visual_summary?: string | null
+  visual_ai_risk_pct?: number | null
   feature_breakdown?: FeatureBreakdownItem[] | null
 }
 

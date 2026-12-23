@@ -105,9 +105,9 @@ export function downloadForensicPdfReport(report: ForensicReportInput): void {
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(11.5)
   const confStr =
-    report.confidence !== null ? `${(report.confidence * 100).toFixed(2)}%` : 'N/A'
+    report.confidence !== null ? `${(report.confidence * 100).toFixed(1)}%` : 'N/A'
   doc.text(
-    `VERDICT: ${verdictLower.toUpperCase()}${report.predicted_label ? ` (${report.predicted_label.toUpperCase()})` : ''}   |   MODEL SCORE: ${confStr}`,
+    `VERDICT: ${verdictLower.toUpperCase()}${report.predicted_label ? ` (${report.predicted_label.toUpperCase()})` : ''}   |   FORENSIC SCORE: ${confStr}`,
     margin + 4,
     y + 9
   )

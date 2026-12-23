@@ -12,6 +12,7 @@ export interface AiForensicExplanationResult {
   narrative: string
   image_type?: string
   visual_summary?: string
+  visual_ai_risk_pct?: number
   feature_breakdown?: FeatureBreakdownItem[]
 }
 
@@ -95,19 +96,25 @@ export async function generateAiReportExplanation(
 
   if (encodedImage) {
     const visionPrompt = `You are the senior digital forensics analyst for ANVIX.
-Inspect the attached image carefully AND consider the automated SigLIP2 classifier telemetry below.
-Provide an honest, image-specific, explainable forensic assessment. Notice that a single deepfake classifier can sometimes miss modern AI-generated portraits, so evaluate visual forensic cues directly on the image itself (eye catchlights/reflections, skin pores vs. over-smoothing, hair strand blending, teeth/smile symmetry, lighting/shadow consistency, background coherence, hands/anatomy, text artifacts, and compression/noise).
+Inspect the attached image INDEPENDENTLY for signs of AI generation or digital manipulation.
+IMPORTANT: The automated backend classifier (${result.model_id}) is primarily trained on face-swap datasets and OFTEN outputs 95-99% "Real" on full-scene AI-generated images (Flux, Midjourney, Stable Diffusion) because the face looks clean. Do NOT defer to the classifier score if you see visual AI artifacts anywhere in the image!
 
-Observed Classifier Telemetry:
-- Active Model: ${result.model_id}
-- Classifier Verdict: ${result.verdict ?? 'unknown'} (Predicted Label: ${result.predicted_label ?? 'unknown'})
-- Classifier Confidence: ${confPct} (Real: ${realPct}, Fake: ${fakePct}, Margin: ${marginPct})
+Carefully inspect the ENTIRE image:
+- Hands, fingers, nails, wrists, watches/jewelry
+- Shoes, feet, ground/tile lines merging
+- Background geometry (benches, fences, buildings, text, signs)
+- Clothing folds, buttons, bag straps/zippers
+- Eye catchlights, skin pores vs waxy/plastic smoothing, hair strands, lighting & shadows
+
+Backend Classifier Telemetry (for reference only — may miss full-scene AI generation):
+- Classifier Verdict: ${result.verdict ?? 'unknown'} (Real: ${realPct}, Fake: ${fakePct})
 - Occlusion Sensitivity Regions: ${topRegions || 'Not available'}
 
 Return a valid JSON object with EXACTLY this structure:
 {
-  "image_type": "Short category like Portrait Photo, Social Media Snapshot, Document, Outdoor Scene",
-  "visual_summary": "2 to 4 clear sentences summarizing what is actually visible in THIS image, the strongest suspicious or authentic visual cues you observed, and how that compares with the classifier score.",
+  "image_type": "Short category like Portrait Photo, Outdoor Full-Body Scene, Social Media Snapshot, Document",
+  "visual_ai_risk_pct": 0,
+  "visual_summary": "2 to 4 clear sentences summarizing what is actually visible in THIS image and whether it looks genuinely photographed or AI-generated, explicitly calling out any anatomical, object, or background anomalies.",
   "feature_breakdown": [
     {
       "category": "Eye Reflections & Gaze",
@@ -128,10 +135,9 @@ Return a valid JSON object with EXACTLY this structure:
   "narrative": "Plain-text 3-paragraph summary (no markdown symbols like * or #) with headings: 1. Summary for Everyday Users, 2. Visual & Technical Reasoning, 3. Verification Guidance."
 }
 
-Scoring rules for each feature_breakdown item:
-- score_pct is an integer 0-100 representing anomaly/AI-manipulation likelihood for that specific feature in THIS image (0 = completely natural or not applicable, 35-64 = warning/moderate anomaly, 65-100 = strong AI/manipulation indicator).
-- status must be "pass" if score_pct < 35, "warning" if 35 <= score_pct < 65, and "flag" if score_pct >= 65.
-- Every observation MUST reference what is actually seen in this specific image.`
+Scoring rules:
+- visual_ai_risk_pct is an integer 0-100 representing YOUR independent visual assessment of how likely this image is AI-generated or manipulated (0-25 = clearly real, 30-59 = suspicious/uncertain, 60-100 = clearly AI-generated or manipulated).
+- Each feature_breakdown score_pct is 0-100 (0-34 = pass, 35-64 = warning, 65-100 = flag). Be strict on deformed hands, melted shoes, garbled accessories, or warped bench/tile geometry.`
 
     try {
       const response = await fetch(
@@ -172,6 +178,7 @@ Scoring rules for each feature_breakdown item:
           try {
             const parsed = JSON.parse(rawText) as {
               image_type?: string
+              visual_ai_risk_pct?: number
               visual_summary?: string
               feature_breakdown?: Array<{
                 category?: string
@@ -197,10 +204,16 @@ Scoring rules for each feature_breakdown item:
                   })
               : undefined
 
+            const visualRisk =
+              parsed.visual_ai_risk_pct !== undefined && parsed.visual_ai_risk_pct !== null
+                ? Math.max(0, Math.min(100, Math.round(Number(parsed.visual_ai_risk_pct))))
+                : undefined
+
             return {
               narrative: (parsed.narrative || parsed.visual_summary || '').trim(),
               image_type: parsed.image_type?.trim() || undefined,
               visual_summary: parsed.visual_summary?.trim() || undefined,
+              visual_ai_risk_pct: visualRisk,
               feature_breakdown: breakdown && breakdown.length > 0 ? breakdown : undefined,
             }
           } catch {
