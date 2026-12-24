@@ -53,7 +53,7 @@ export function AppLayout({ title, subtitle, actions, children }: AppLayoutProps
   const searchInputRef = useRef<HTMLInputElement>(null)
   const notifRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
-  const { user, profile, signOut } = useAuth()
+  const { user, profile, monthlyQuota, signOut } = useAuth()
 
   const displayName =
     profile?.full_name?.trim() ||
@@ -229,14 +229,23 @@ export function AppLayout({ title, subtitle, actions, children }: AppLayoutProps
         </div>
 
         <div className="p-3.5 border-t border-border space-y-2.5 shrink-0">
-          <div className="p-3 rounded-md bg-surface-card/80 border border-border flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Zap className="w-4 h-4 text-cyan-400 shrink-0" strokeWidth={1.75} />
-              <span className="font-label text-label-sm text-on-surface-muted">Credits</span>
+          <div className="p-3 rounded-md bg-surface-card/80 border border-border space-y-1.5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Zap className="w-4 h-4 text-cyan-400 shrink-0" strokeWidth={1.75} />
+                <span className="font-label text-label-sm text-on-surface-muted">Monthly Quota</span>
+              </div>
+              <span
+                className={`font-mono text-xs font-semibold tabular-nums ${
+                  monthlyQuota.remaining === 0 ? 'text-warning' : 'text-cyan-300'
+                }`}
+              >
+                {monthlyQuota.remaining}/{monthlyQuota.limit} left
+              </span>
             </div>
-            <span className="font-mono text-xs font-semibold tabular-nums text-cyan-300">
-              {(profile?.credits ?? 1000).toLocaleString()}
-            </span>
+            <p className="font-body text-[11px] text-on-surface-muted">
+              Resets on {monthlyQuota.resetDate}
+            </p>
           </div>
 
           <div className="p-3 rounded-md bg-surface-card/80 border border-border flex items-center justify-between">

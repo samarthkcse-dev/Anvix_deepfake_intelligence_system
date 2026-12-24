@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
+import { LanguageProvider } from './context/LanguageContext'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { SupportChatbot } from './components/SupportChatbot'
 import { LandingPage } from './pages/LandingPage'
@@ -14,8 +15,9 @@ import { SettingsPage } from './pages/SettingsPage'
 
 export function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
+    <LanguageProvider>
+      <AuthProvider>
+        <BrowserRouter>
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
@@ -57,8 +59,9 @@ export function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <SupportChatbot />
-      </BrowserRouter>
-    </AuthProvider>
+        </BrowserRouter>
+      </AuthProvider>
+    </LanguageProvider>
   )
 }
 

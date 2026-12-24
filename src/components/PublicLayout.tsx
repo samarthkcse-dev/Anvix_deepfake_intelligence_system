@@ -1,22 +1,32 @@
 import { useState, type ReactNode } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { ArrowRight, Menu, ShieldCheck, X } from 'lucide-react'
+import { ArrowRight, Globe, Menu, ShieldCheck, X } from 'lucide-react'
 import { AnvixLogo } from './AnvixLogo'
 import { useAuth } from '../context/AuthContext'
+import { useLanguage } from '../context/LanguageContext'
 
 interface PublicLayoutProps {
   children: ReactNode
 }
 
-const navItems = [
-  { to: '/', label: 'Overview', end: true },
-  { to: '/how-it-works', label: 'How it works', end: false },
-  { to: '/about', label: 'About', end: false },
-]
+const navItemsByLang = {
+  en: [
+    { to: '/', label: 'Overview', end: true },
+    { to: '/how-it-works', label: 'How it works', end: false },
+    { to: '/about', label: 'About', end: false },
+  ],
+  hi: [
+    { to: '/', label: 'अवलोकन', end: true },
+    { to: '/how-it-works', label: 'यह कैसे काम करता है', end: false },
+    { to: '/about', label: 'हमारे बारे में', end: false },
+  ],
+}
 
 export function PublicLayout({ children }: PublicLayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const { user, signOut } = useAuth()
+  const { lang, setLang } = useLanguage()
+  const navItems = navItemsByLang[lang]
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface">
@@ -44,6 +54,35 @@ export function PublicLayout({ children }: PublicLayoutProps) {
           </nav>
 
           <div className="hidden md:flex items-center gap-2.5">
+            <div
+              role="group"
+              aria-label="Language switcher"
+              className="inline-flex items-center rounded-md border border-border bg-surface-card p-0.5"
+            >
+              <Globe className="ml-1.5 mr-1 h-3.5 w-3.5 text-on-surface-muted" strokeWidth={1.75} />
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`rounded px-2 py-1 font-label text-xs transition-colors ${
+                  lang === 'en'
+                    ? 'bg-cyan-500/20 text-cyan-300 font-semibold'
+                    : 'text-on-surface-muted hover:text-on-surface'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('hi')}
+                className={`rounded px-2 py-1 font-label text-xs transition-colors ${
+                  lang === 'hi'
+                    ? 'bg-cyan-500/20 text-cyan-300 font-semibold'
+                    : 'text-on-surface-muted hover:text-on-surface'
+                }`}
+              >
+                हिंदी
+              </button>
+            </div>
             {user ? (
               <>
                 <button
@@ -51,13 +90,13 @@ export function PublicLayout({ children }: PublicLayoutProps) {
                   onClick={() => void signOut()}
                   className="px-3.5 py-2 rounded-md font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change"
                 >
-                  Sign out
+                  {lang === 'hi' ? 'साइन आउट' : 'Sign out'}
                 </button>
                 <Link
                   to="/dashboard"
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md font-label text-label-lg text-on-primary btn-gradient-primary transition-all duration-state-change"
                 >
-                  <span>Open Workspace</span>
+                  <span>{lang === 'hi' ? 'वर्कस्पेस खोलें' : 'Open Workspace'}</span>
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
                 </Link>
               </>
@@ -67,13 +106,13 @@ export function PublicLayout({ children }: PublicLayoutProps) {
                   to="/login"
                   className="px-3.5 py-2 rounded-md font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change"
                 >
-                  Log in
+                  {lang === 'hi' ? 'लॉग इन' : 'Log in'}
                 </Link>
                 <Link
                   to="/signup"
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md font-label text-label-lg text-on-primary btn-gradient-primary transition-all duration-state-change"
                 >
-                  <span>Get started</span>
+                  <span>{lang === 'hi' ? 'शुरू करें' : 'Get started'}</span>
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
                 </Link>
               </>
@@ -113,6 +152,31 @@ export function PublicLayout({ children }: PublicLayoutProps) {
                 {item.label}
               </NavLink>
             ))}
+            <div className="flex items-center justify-between px-1 py-1">
+              <span className="font-label text-xs text-on-surface-muted">
+                {lang === 'hi' ? 'भाषा / Language' : 'Language / भाषा'}
+              </span>
+              <div className="inline-flex items-center rounded-md border border-border bg-surface-card p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setLang('en')}
+                  className={`rounded px-2.5 py-1 font-label text-xs ${
+                    lang === 'en' ? 'bg-cyan-500/20 text-cyan-300 font-semibold' : 'text-on-surface-muted'
+                  }`}
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLang('hi')}
+                  className={`rounded px-2.5 py-1 font-label text-xs ${
+                    lang === 'hi' ? 'bg-cyan-500/20 text-cyan-300 font-semibold' : 'text-on-surface-muted'
+                  }`}
+                >
+                  हिंदी
+                </button>
+              </div>
+            </div>
             <div className="my-1 border-t border-border" />
             {user ? (
               <>

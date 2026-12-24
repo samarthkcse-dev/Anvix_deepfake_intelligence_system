@@ -2,6 +2,28 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import type { AuthError, Session, User } from '@supabase/supabase-js'
 import { isSupabaseConfigured, supabase } from '../lib/supabase'
 
+export const MONTHLY_FREE_QUOTA = 10
+
+export function getQuotaResetDateLabel(now: Date = new Date()): string {
+  const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1)
+  return nextMonth.toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  })
+}
+
+function getCurrentMonthStartISO(now: Date = new Date()): string {
+  return new Date(now.getFullYear(), now.getMonth(), 1).toISOString()
+}
+
+export interface MonthlyQuotaInfo {
+  used: number
+  limit: number
+  remaining: number
+  resetDate: string
+}
+
 export interface UserProfile {
   id: string
   email: string
@@ -11,7 +33,6 @@ export interface UserProfile {
   default_ai_trace: boolean
   default_file_history: boolean
   email_alerts: boolean
-  credits: number
 }
 
 export type ProfileUpdateInput = Partial<
@@ -35,6 +56,7 @@ interface AuthContextValue {
   session: Session | null
   user: User | null
   profile: UserProfile | null
+  monthlyQuota: MonthlyQuotaInfo
   loading: boolean
   isConfigured: boolean
   signIn: (email: string, password: string) => Promise<AuthResult>
@@ -47,7 +69,7 @@ interface AuthContextValue {
   updateProfile: (data: ProfileUpdateInput) => Promise<AuthResult>
   updatePassword: (password: string) => Promise<AuthResult>
   refreshProfile: () => Promise<void>
-  deductCredits: (amount: number) => Promise<{ remainingCredits: number | null; error: string | null }>
+  consumeMonthlyQuota: () => Promise<{ remaining: number; error: string | null }>
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined)
@@ -55,6 +77,7 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined)
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [profile, setProfile] = useState<UserProfile | null>(null)
+  const [monthlyUsed, setMonthlyUsed] = useState<number>(0)
   const [loading, setLoading] = useState<boolean>(isSupabaseConfigured)
 
   const profileFromUserMeta = useCallback((authUser: User): UserProfile => {
@@ -71,7 +94,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       default_file_history:
         typeof meta.default_file_history === 'boolean' ? meta.default_file_history : true,
       email_alerts: typeof meta.email_alerts === 'boolean' ? meta.email_alerts : false,
-      credits: typeof meta.credits === 'number' ? meta.credits : 1000,
     }
   }, [])
 
@@ -79,26 +101,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (authUser: User | null) => {
       if (!supabase || !authUser) {
         setProfile(null)
+        setMonthlyUsed(0)
         return
       }
-      const { data, error } = await supabase
-        .from('profiles')
-        .select(
-          'id, email, full_name, organization, default_face_check, default_ai_trace, default_file_history, email_alerts, credits'
-        )
-        .eq('id', authUser.id)
-        .maybeSingle()
+      const [{ data, error }, { count }] = await Promise.all([
+        supabase
+          .from('profiles')
+          .select(
+            'id, email, full_name, organization, default_face_check, default_ai_trace, default_file_history, email_alerts'
+          )
+          .eq('id', authUser.id)
+          .maybeSingle(),
+        supabase
+          .from('forensic_cases')
+          .select('id', { count: 'exact', head: true })
+          .eq('user_id', authUser.id)
+          .gte('created_at', getCurrentMonthStartISO()),
+      ])
 
       if (!error && data) {
         const row = data as Partial<UserProfile>
         setProfile({
           ...profileFromUserMeta(authUser),
           ...row,
-          credits: typeof row.credits === 'number' ? row.credits : 1000,
         })
       } else {
         setProfile(profileFromUserMeta(authUser))
       }
+      setMonthlyUsed(typeof count === 'number' ? count : 0)
     },
     [profileFromUserMeta]
   )
@@ -262,50 +292,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await loadProfile(session?.user ?? null)
   }
 
-  const deductCredits = async (
-    amount: number
-  ): Promise<{ remainingCredits: number | null; error: string | null }> => {
+  const monthlyQuota: MonthlyQuotaInfo = {
+    used: monthlyUsed,
+    limit: MONTHLY_FREE_QUOTA,
+    remaining: Math.max(0, MONTHLY_FREE_QUOTA - monthlyUsed),
+    resetDate: getQuotaResetDateLabel(),
+  }
+
+  const consumeMonthlyQuota = async (): Promise<{ remaining: number; error: string | null }> => {
     if (!supabase || !session?.user) {
-      return { remainingCredits: null, error: 'Not authenticated.' }
+      return { remaining: 0, error: 'Not authenticated.' }
     }
-
-    const currentCredits = profile?.credits ?? 1000
-    if (currentCredits < amount) {
-      return { remainingCredits: currentCredits, error: 'INSUFFICIENT_CREDITS' }
+    if (monthlyUsed >= MONTHLY_FREE_QUOTA) {
+      return { remaining: 0, error: 'QUOTA_EXCEEDED' }
     }
-
-    const { data, error } = await supabase.rpc('deduct_user_credits', { p_amount: amount })
-    if (!error) {
-      const remaining = typeof data === 'number' ? data : Math.max(0, currentCredits - amount)
-      setProfile((prev) => (prev ? { ...prev, credits: remaining } : prev))
-      return { remainingCredits: remaining, error: null }
-    }
-
-    if (error.message.includes('INSUFFICIENT_CREDITS')) {
-      return { remainingCredits: currentCredits, error: 'INSUFFICIENT_CREDITS' }
-    }
-
-    // Fallback: direct table update if RPC hasn't been created yet
-    const nextCredits = Math.max(0, currentCredits - amount)
-    const { data: updated, error: updateErr } = await supabase
-      .from('profiles')
-      .update({ credits: nextCredits })
-      .eq('id', session.user.id)
-      .select('credits')
-      .single()
-
-    if (!updateErr && updated && typeof (updated as { credits?: number }).credits === 'number') {
-      const remaining = (updated as { credits: number }).credits
-      setProfile((prev) => (prev ? { ...prev, credits: remaining } : prev))
-      return { remainingCredits: remaining, error: null }
-    }
-
-    // Session fallback + clear DB migration notice
-    setProfile((prev) => (prev ? { ...prev, credits: nextCredits } : prev))
-    return {
-      remainingCredits: nextCredits,
-      error: `Run supabase/migrations/003_add_user_credits.sql in Supabase SQL Editor to persist credits (${error.message}).`,
-    }
+    const nextUsed = monthlyUsed + 1
+    setMonthlyUsed(nextUsed)
+    return { remaining: Math.max(0, MONTHLY_FREE_QUOTA - nextUsed), error: null }
   }
 
   return (
@@ -314,6 +317,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         session,
         user: session?.user ?? null,
         profile,
+        monthlyQuota,
         loading,
         isConfigured: isSupabaseConfigured,
         signIn,
@@ -326,7 +330,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         updateProfile,
         updatePassword,
         refreshProfile,
-        deductCredits,
+        consumeMonthlyQuota,
       }}
     >
       {children}

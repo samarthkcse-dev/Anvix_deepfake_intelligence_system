@@ -38,8 +38,6 @@ import { downloadForensicPdfReport } from '../lib/reportPdf'
 const ACCEPTED_EXTENSIONS = '.png,.jpg,.jpeg,.mp4,.mov,.avi'
 const MAX_IMAGE_BYTES = 50 * 1024 * 1024 // 50 MB cap for images
 const MAX_VIDEO_BYTES = 70 * 1024 * 1024 // 70 MB cap for videos
-const IMAGE_CHECK_COST = 200
-const VIDEO_CHECK_COST = 250
 
 function isVideoFile(file: File): boolean {
   const lower = file.name.toLowerCase()
@@ -105,7 +103,7 @@ function getVerdictPresentation(scanResult: DetectionResponse) {
 }
 
 export function NewCheckPage() {
-  const { user, profile, deductCredits } = useAuth()
+  const { user, profile, monthlyQuota, consumeMonthlyQuota } = useAuth()
   const inputRef = useRef<HTMLInputElement>(null)
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
@@ -222,9 +220,9 @@ export function NewCheckPage() {
 
   const handleRunScan = async () => {
     if (!selectedFile || !canRunCheck || isScanning) return
-    if (!hasEnoughCredits) {
+    if (!hasQuotaRemaining) {
       setScanError(
-        `Your free credits are over (${userCredits} remaining, ${checkCost} required). Come back next month for your free refresh, or buy ANVIX Pro to continue scanning.`
+        `Your free quota is over (${monthlyQuota.used}/${monthlyQuota.limit} images/videos used this month). Your limit will reset on ${monthlyQuota.resetDate}.`
       )
       setShowProModal(true)
       return
@@ -284,9 +282,9 @@ export function NewCheckPage() {
             }
           }
         }
-        const { error: creditErr } = await deductCredits(checkCost)
-        if (creditErr && creditErr !== 'INSUFFICIENT_CREDITS') {
-          setSaveError(creditErr)
+        const { error: quotaErr } = await consumeMonthlyQuota()
+        if (quotaErr && quotaErr !== 'QUOTA_EXCEEDED') {
+          setSaveError(quotaErr)
           setSaveStatus('error')
         }
       }
@@ -317,10 +315,8 @@ export function NewCheckPage() {
     Boolean
   ).length
 
-  const userCredits = profile?.credits ?? 1000
-  const checkCost = selectedFile && isVideoFile(selectedFile) ? VIDEO_CHECK_COST : IMAGE_CHECK_COST
-  const hasEnoughCredits = userCredits >= checkCost
-  const canRunCheck = Boolean(selectedFile) && selectedCount > 0 && hasEnoughCredits
+  const hasQuotaRemaining = monthlyQuota.remaining > 0
+  const canRunCheck = Boolean(selectedFile) && selectedCount > 0 && hasQuotaRemaining
 
   const currentStep = scanResult || scanError ? 3 : selectedFile ? 2 : 1
 
@@ -708,28 +704,26 @@ export function NewCheckPage() {
             })}
           </div>
 
-          {!hasEnoughCredits && (
+          {!hasQuotaRemaining && (
             <div className="mt-5 flex flex-col gap-3 rounded-lg border border-warning/40 bg-warning-container/20 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3">
                 <Crown className="mt-0.5 h-5 w-5 shrink-0 text-warning" strokeWidth={1.75} />
                 <div>
                   <div className="font-label text-label-lg text-on-surface">
-                    Your free credits are over
+                    Your free quota is over
                   </div>
                   <p className="mt-0.5 font-body text-body-sm text-on-surface-muted">
-                    You have {userCredits} credits left ({checkCost} required for this scan). Come
-                    back next month for your free credit refresh, or buy ANVIX Pro to continue
-                    scanning right away.
+                    You have used all {monthlyQuota.limit} free image/video scans for this month.
+                    Your limit will reset on <span className="font-medium text-on-surface">{monthlyQuota.resetDate}</span>.
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowProModal(true)}
-                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md btn-gradient-primary px-4 py-2 font-label text-label-sm text-on-primary shadow-sm transition-all duration-state-change"
+                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md border border-border bg-surface-card px-4 py-2 font-label text-label-sm text-on-surface transition-colors hover:bg-surface-elevated"
               >
-                <Crown className="h-3.5 w-3.5" strokeWidth={2} />
-                <span>Buy ANVIX Pro</span>
+                <span>View Quota Details</span>
               </button>
             </div>
           )}
@@ -737,12 +731,12 @@ export function NewCheckPage() {
           <div className="mt-5 flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
             <span className="font-body text-body-sm text-on-surface-muted">
               {!selectedFile
-                ? `Upload a media file in Step 01 to enable forensic scanning (${userCredits} credits available).`
-                : !hasEnoughCredits
-                  ? `Free credits exhausted (${userCredits} remaining, ${checkCost} required). Come back next month or buy Pro.`
+                ? `Upload an image or video in Step 01 to scan (${monthlyQuota.remaining} of ${monthlyQuota.limit} free scans remaining this month).`
+                : !hasQuotaRemaining
+                  ? `Free quota is over (${monthlyQuota.used}/${monthlyQuota.limit} used). Resets on ${monthlyQuota.resetDate}.`
                   : selectedCount === 0
                     ? 'Select at least one forensic engine to run.'
-                    : `Ready to inspect ${selectedFile.name} (${checkCost} credits · ${userCredits} remaining).`}
+                    : `Ready to inspect ${selectedFile.name} (1 scan · ${monthlyQuota.remaining} of ${monthlyQuota.limit} remaining this month).`}
             </span>
             <button
               type="button"
@@ -1491,10 +1485,10 @@ export function NewCheckPage() {
                   id="anvix-pro-modal-title"
                   className="font-display text-lg font-semibold text-on-surface"
                 >
-                  Free Monthly Credits Exhausted
+                  Free Monthly Quota Reached
                 </h2>
                 <p className="font-body text-body-sm text-on-surface-muted">
-                  Come back next month for a free refresh, or upgrade to ANVIX Pro.
+                  You have used {monthlyQuota.used} of {monthlyQuota.limit} free image/video scans this month. Your limit will reset on {monthlyQuota.resetDate}.
                 </p>
               </div>
             </div>
@@ -1502,15 +1496,15 @@ export function NewCheckPage() {
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="rounded-lg border border-border bg-surface p-4">
                 <div className="font-mono text-[11px] uppercase tracking-wider text-on-surface-muted">
-                  Free Plan
+                  Free Monthly Plan
                 </div>
                 <div className="mt-1 font-display text-base font-semibold text-on-surface">
-                  1,000 Credits / mo
+                  10 Images / Videos / mo
                 </div>
                 <ul className="mt-2.5 space-y-1.5 font-body text-xs text-on-surface-muted">
-                  <li>• 4–5 forensic scans per month</li>
+                  <li>• Up to 10 forensic scans per month</li>
                   <li>• Standard GPU inference queue</li>
-                  <li>• Automatic refresh next month</li>
+                  <li>• Resets automatically on {monthlyQuota.resetDate}</li>
                 </ul>
               </div>
               <div className="rounded-lg border border-cyan-500/40 bg-cyan-950/20 p-4">
@@ -1518,10 +1512,10 @@ export function NewCheckPage() {
                   ANVIX Pro
                 </div>
                 <div className="mt-1 font-display text-base font-semibold text-on-surface">
-                  25,000 Credits / mo
+                  Unlimited Scans / mo
                 </div>
                 <ul className="mt-2.5 space-y-1.5 font-body text-xs text-on-surface">
-                  <li>• 100+ image & video scans</li>
+                  <li>• High-volume image & video scans</li>
                   <li>• Priority cloud GPU processing</li>
                   <li>• Full PDF forensic reports</li>
                 </ul>
@@ -1534,7 +1528,7 @@ export function NewCheckPage() {
                 onClick={() => setShowProModal(false)}
                 className="rounded-md border border-border bg-surface px-4 py-2 font-label text-label-sm text-on-surface-muted transition-colors hover:text-on-surface"
               >
-                Come Back Next Month
+                Got it (Resets {monthlyQuota.resetDate})
               </button>
               <Link
                 to="/settings"
