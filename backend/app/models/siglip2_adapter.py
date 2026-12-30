@@ -4,7 +4,7 @@ import logging
 import threading
 from typing import Any, Optional
 
-from PIL import Image, ImageOps
+from PIL import Image
 
 from app.core.config import Settings
 from app.services.xai_service import (
@@ -173,16 +173,17 @@ class Siglip2ModelAdapter:
             occlusion_grid_size=self._settings.occlusion_grid_size,
         )
 
-    def _predict_zerogpu_image(self, image: Image.Image) -> dict[str, Any]:
-        import os
+    def _analyze_via_zerogpu(self, image: Image.Image) -> XaiAnalysisResult:
+        """Delegate image inference + XAI to the Hugging Face ZeroGPU Gradio Space."""
         import tempfile
+        import os
         from gradio_client import handle_file
 
         tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".png")
         try:
             image.convert("RGB").save(tmp.name, format="PNG")
             tmp.close()
-            return self._remote_client.predict(
+            result = self._remote_client.predict(
                 image_path=handle_file(tmp.name),
                 api_name="/analyze_image",
             )
@@ -191,25 +192,6 @@ class Siglip2ModelAdapter:
                 tmp.close()
             if os.path.exists(tmp.name):
                 os.unlink(tmp.name)
-
-    def _analyze_via_zerogpu(self, image: Image.Image) -> XaiAnalysisResult:
-        """Delegate image inference + XAI to the Hugging Face ZeroGPU Gradio Space."""
-        try:
-            result = self._predict_zerogpu_image(image)
-        except Exception as exc:
-            if "no_face_detected" not in str(exc).lower():
-                raise
-            # Tightly cropped faces often lack surrounding context for the Space's
-            # face detector; pad with a neutral border and retry once.
-            w, h = image.size
-            pad_x = max(16, int(w * 0.35))
-            pad_y = max(16, int(h * 0.35))
-            padded = ImageOps.expand(
-                image.convert("RGB"),
-                border=(pad_x, pad_y, pad_x, pad_y),
-                fill=(18, 18, 22),
-            )
-            result = self._predict_zerogpu_image(padded)
 
         top_patches = [
             PatchAttribution(

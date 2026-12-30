@@ -20,7 +20,7 @@ import numpy as np
 import spaces
 import torch
 from huggingface_hub import login
-from PIL import Image, ImageFilter, ImageOps
+from PIL import Image, ImageFilter
 from transformers import pipeline
 
 
@@ -70,31 +70,6 @@ def _encode_png_uri(img: Image.Image) -> str:
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
 
 
-class NoFaceDetectedError(RuntimeError):
-    """Raised when the face detector cannot locate a face in the image."""
-
-
-def _pad_image_for_face_detection(img: Image.Image, pad_ratio: float = 0.35) -> Image.Image:
-    """Add a neutral border around tightly cropped faces so face detectors have context."""
-    w, h = img.size
-    pad_x = max(16, int(w * pad_ratio))
-    pad_y = max(16, int(h * pad_ratio))
-    return ImageOps.expand(img, border=(pad_x, pad_y, pad_x, pad_y), fill=(18, 18, 22))
-
-
-def _has_real_and_fake(raw_result: Any) -> bool:
-    if isinstance(raw_result, dict):
-        raw_result = [raw_result]
-    if not isinstance(raw_result, list):
-        return False
-    labels = {
-        str(item.get("label", "")).strip().lower()
-        for item in raw_result
-        if isinstance(item, dict)
-    }
-    return any("fake" in lbl for lbl in labels) and any("real" in lbl for lbl in labels)
-
-
 def normalize_predictions(raw_result: Any) -> dict[str, float]:
     if isinstance(raw_result, dict):
         raw_result = [raw_result]
@@ -113,16 +88,6 @@ def normalize_predictions(raw_result: Any) -> dict[str, float]:
             scores["real"] = score
 
     if "fake" not in scores or "real" not in scores:
-        labels = [
-            str(item.get("label", "")).strip().lower()
-            for item in raw_result
-            if isinstance(item, dict)
-        ]
-        if any("no_face_detected" in lbl for lbl in labels):
-            raise NoFaceDetectedError(
-                "no_face_detected: No human face was detected in this image. "
-                "Please upload an image containing a clearly visible face."
-            )
         raise RuntimeError(
             "The model did not return both 'real' and 'fake' labels. "
             f"Raw output: {raw_result}"
@@ -136,38 +101,22 @@ def normalize_predictions(raw_result: Any) -> dict[str, float]:
     return scores
 
 
-def _invoke_pipeline(
-    classifier: Any,
-    img: Image.Image,
-    conf_thres: float,
-    min_face_ratio: float,
-) -> Any:
+def _run_classifier_on_image(classifier: Any, img: Image.Image) -> dict[str, float]:
     with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as temp:
         temp_path = temp.name
     try:
         img.save(temp_path, format="JPEG", quality=95)
-        return classifier(
+        raw = classifier(
             temp_path,
             margin_ratio=0.2,
-            conf_thres=conf_thres,
-            min_face_ratio=min_face_ratio,
+            conf_thres=0.5,
+            min_face_ratio=0.01,
             tta_hflip=0.0,
             top_k=2,
         )
     finally:
         if os.path.exists(temp_path):
             os.remove(temp_path)
-
-
-def _run_classifier_on_image(
-    classifier: Any, img: Image.Image, allow_fallback: bool = True
-) -> dict[str, float]:
-    raw = _invoke_pipeline(classifier, img, conf_thres=0.35, min_face_ratio=0.005)
-    if not _has_real_and_fake(raw) and allow_fallback:
-        # Tightly cropped faces often lack surrounding context for the face detector;
-        # pad the image and retry with a lower detection threshold.
-        padded = _pad_image_for_face_detection(img, pad_ratio=0.35)
-        raw = _invoke_pipeline(classifier, padded, conf_thres=0.15, min_face_ratio=0.001)
     return normalize_predictions(raw)
 
 
@@ -202,9 +151,7 @@ def _compute_occlusion_heatmap(
             masked[y1:y2, x1:x2] = blurred_arr[y1:y2, x1:x2]
 
             try:
-                occ_scores = _run_classifier_on_image(
-                    classifier, Image.fromarray(masked), allow_fallback=False
-                )
+                occ_scores = _run_classifier_on_image(classifier, Image.fromarray(masked))
                 occ_prob = float(occ_scores[predicted_label])
             except Exception:
                 occ_prob = base_confidence
@@ -233,7 +180,7 @@ def _compute_occlusion_heatmap(
     return _encode_png_uri(heat_rgb), _encode_png_uri(overlay_img), regions[:5]
 
 
-@spaces.GPU(duration=30)
+@spaces.GPU(duration=25)
 def analyze_image(image_path: str) -> dict:
     if not image_path or not os.path.exists(image_path):
         raise gr.Error("Please upload a valid image.")
@@ -279,8 +226,6 @@ def analyze_image(image_path: str) -> dict:
 
     except gr.Error:
         raise
-    except NoFaceDetectedError as exc:
-        raise gr.Error(str(exc))
     except Exception as exc:
         raise gr.Error(
             f"ANVIX inference failed: {type(exc).__name__}: {exc}\n{traceback.format_exc()}"

@@ -21,11 +21,6 @@ from app.services.file_service import StagedFile
 from app.services.xai_service import build_technical_explanation
 
 
-def _is_no_face_error(exc: Exception) -> bool:
-    msg = str(exc).lower()
-    return "no_face_detected" in msg or "no human face" in msg
-
-
 def _classify_fake_probability(prob_fake: float) -> VerdictType:
     if prob_fake >= 0.70:
         return "manipulated"
@@ -136,14 +131,6 @@ class DetectionService:
         except ModelNotConfiguredError as exc:
             return self._not_configured_response(staged, "image", started, str(exc))
         except Exception as exc:
-            if _is_no_face_error(exc):
-                raise HTTPException(
-                    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                    detail=(
-                        "No human face was detected in this image. "
-                        "ANVIX facial deepfake detection requires a clearly visible face."
-                    ),
-                ) from exc
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                 detail=f"Cloud inference failed: {exc}",
@@ -223,12 +210,7 @@ class DetectionService:
 
         try:
             for frame_idx, ts_sec, frame_img in sampled:
-                try:
-                    res = self._adapter.analyze_image(frame_img)
-                except Exception as frame_exc:
-                    if _is_no_face_error(frame_exc):
-                        continue
-                    raise
+                res = self._adapter.analyze_image(frame_img)
                 findings.append(
                     FrameFinding(
                         frame_index=frame_idx,
@@ -250,15 +232,6 @@ class DetectionService:
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                 detail=f"Cloud video inference failed: {exc}",
             ) from exc
-
-        if not findings:
-            raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=(
-                    "No human face was detected in any sampled video frame. "
-                    "ANVIX facial deepfake detection requires a clearly visible face."
-                ),
-            )
 
         median_fake = statistics.median(f.probabilities.fake for f in findings)
         median_real = max(0.0, min(1.0, 1.0 - median_fake))
